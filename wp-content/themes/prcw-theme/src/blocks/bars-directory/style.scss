@@ -83,7 +83,8 @@
   }
 
   &__card-content {
-    padding: 16px;
+    flex: 1;
+    padding: 18px;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -109,29 +110,52 @@
     font-family: "League Spartan", sans-serif;
     color: #7a7a7a;
     font-size: var(--wp--preset--font-size--xs);
-    margin: 8px 0 0;
+    line-height: 1.45;
+    margin: 8px 0 4px;
   }
 
   &__card-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
-    margin-top: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #f0f0f0;
   }
 
   &__card-link {
-    font-family: "League Spartan", sans-serif;
-    font-weight: 700;
-    font-size: var(--wp--preset--font-size--xs);
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    font-family: "Jost", sans-serif;
+    font-weight: 600;
+    font-size: 13.5px;
+    line-height: 1;
+    white-space: nowrap;
     color: var(--wp--preset--color--teal, #43c2d2);
+    background: rgba(67, 194, 210, 0.06);
     text-decoration: none;
     border: 1px solid var(--wp--preset--color--teal, #43c2d2);
-    padding: 4px 10px;
-    border-radius: 4px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+
+    svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: block;
+    }
 
     &:hover {
       background: var(--wp--preset--color--teal, #43c2d2);
       color: #ffffff;
+      transform: translateY(-1px);
     }
   }
 

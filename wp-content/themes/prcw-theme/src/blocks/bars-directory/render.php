@@ -114,25 +114,40 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'prcw-bars
               <p class="prcw-bars-directory__card-desc"><?php echo esc_html( $description ); ?></p>
             <?php endif; ?>
 
-            <div class="prcw-bars-directory__card-links">
-              <?php if ( $phone ) : ?>
-                <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>" class="prcw-bars-directory__card-link">
-                  📞 <?php echo esc_html( $phone ); ?>
-                </a>
-              <?php endif; ?>
+            <?php if ( $phone || $social_url || $maps_url ) :
+              $social_icon = 'link-2';
+              if ( $social_url ) {
+                $social_lower = strtolower( (string) $social_url );
+                if ( false !== strpos( $social_lower, 'instagram.com' ) ) {
+                  $social_icon = 'instagram';
+                } elseif ( false !== strpos( $social_lower, 'facebook.com' ) ) {
+                  $social_icon = 'facebook';
+                }
+              }
+            ?>
+              <div class="prcw-bars-directory__card-links">
+                <?php if ( $phone ) : ?>
+                  <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>" class="prcw-bars-directory__card-link">
+                    <?php if ( function_exists( 'prcw_render_icon' ) ) { echo prcw_render_icon( 'phone-call' ); } ?>
+                    <span><?php echo esc_html( $phone ); ?></span>
+                  </a>
+                <?php endif; ?>
 
-              <?php if ( $social_url ) : ?>
-                <a href="<?php echo esc_url( $social_url ); ?>" target="_blank" rel="noopener noreferrer" class="prcw-bars-directory__card-link">
-                  Social
-                </a>
-              <?php endif; ?>
+                <?php if ( $social_url ) : ?>
+                  <a href="<?php echo esc_url( $social_url ); ?>" target="_blank" rel="noopener noreferrer" class="prcw-bars-directory__card-link">
+                    <?php if ( function_exists( 'prcw_render_icon' ) ) { echo prcw_render_icon( $social_icon ); } ?>
+                    <span>Social</span>
+                  </a>
+                <?php endif; ?>
 
-              <?php if ( $maps_url ) : ?>
-                <a href="<?php echo esc_url( $maps_url ); ?>" target="_blank" rel="noopener noreferrer" class="prcw-bars-directory__card-link">
-                  Directions
-                </a>
-              <?php endif; ?>
-            </div>
+                <?php if ( $maps_url ) : ?>
+                  <a href="<?php echo esc_url( $maps_url ); ?>" target="_blank" rel="noopener noreferrer" class="prcw-bars-directory__card-link">
+                    <?php if ( function_exists( 'prcw_render_icon' ) ) { echo prcw_render_icon( 'map-pin' ); } ?>
+                    <span>Directions</span>
+                  </a>
+                <?php endif; ?>
+              </div>
+            <?php endif; ?>
           </div>
 
         </div>

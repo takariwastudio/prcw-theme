@@ -28,6 +28,18 @@ function prcw_clean_single_product_layout() {
 add_action( 'wp', 'prcw_clean_single_product_layout' );
 
 /**
+ * Evita que WooCommerce reemplace /checkout/order-received/ con su plantilla sin header/footer
+ * (order-confirmation), manteniendo siempre page-checkout.html con Header y Footer PRCW.
+ */
+function prcw_use_checkout_page_template_for_endpoints( $templates ) {
+    if ( is_array( $templates ) ) {
+        $templates = array_values( array_diff( $templates, array( 'order-confirmation' ) ) );
+    }
+    return $templates;
+}
+add_filter( 'page_template_hierarchy', 'prcw_use_checkout_page_template_for_endpoints', 100 );
+
+/**
  * Como no existe tienda pública (/shop/), el botón de carrito vacío vuelve al inicio.
  */
 function prcw_return_to_home_url() {

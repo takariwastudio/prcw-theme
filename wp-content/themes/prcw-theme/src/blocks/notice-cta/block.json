@@ -10,6 +10,7 @@
   "supports": { "align": ["wide"] },
   "textdomain": "prcw-theme",
   "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
   "style": "file:./style-index.css",
   "editorStyle": "file:./index.css"
 }

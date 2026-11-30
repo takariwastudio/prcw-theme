@@ -64,10 +64,36 @@
     color: red;
   }
 
+  .form-section-title {
+    font-family: "League Spartan", sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: var(--wp--preset--font-size--sm);
+    color: #333333;
+    letter-spacing: 0.3px;
+    padding: 0 0 10px;
+    margin: 28px 10px 20px;
+    border-bottom: 1px solid #e4e4e4;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  .form-sublabel {
+    display: block;
+    margin-top: 6px;
+    font-family: "Jost", sans-serif;
+    font-size: 13px;
+    color: #7a7a7a;
+  }
+
   input[type="text"],
   input[type="email"],
   input[type="tel"],
-input[type="url"],
+  input[type="url"],
+  input[type="number"],
+  textarea,
   select {
     width: 100%;
     box-sizing: border-box;
@@ -78,6 +104,14 @@ input[type="url"],
     font-size: var(--wp--preset--font-size--base);
     color: #7a7a7a;
     appearance: none;
+  }
+
+  textarea {
+    min-height: 180px;
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    resize: vertical;
+    line-height: 1.5;
   }
 
   select {
@@ -95,6 +129,18 @@ input[type="url"],
     gap: 8px;
     margin-right: 24px;
     margin-left: 0;
+  }
+
+  .form-radios-vertical .wpcf7-radio {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .form-radios-vertical .wpcf7-list-item {
+    display: flex;
+    margin-right: 0;
   }
 
   .wpcf7-list-item label {
@@ -184,6 +230,11 @@ input[type="url"],
     padding: 20px 50px;
     cursor: pointer;
     width: 100%;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
 
     @media (min-width: 700px) {
       width: auto;

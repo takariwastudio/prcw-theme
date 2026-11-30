@@ -118,16 +118,43 @@
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
             "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
-            "placeholder": "",
+            "placeholder": "CLICK HERE TO READ ELIGIBILITY REQUIREMENTS",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_6a7263f0c87c4",
+            "label": "Acción del link",
+            "name": "link_action",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "url": "Ir a una URL",
+                "modal": "Abrir Modal / Popup"
+            },
+            "default_value": "url",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
         },
         {
             "key": "field_6a7263e8c87c3",
@@ -137,7 +164,15 @@
             "type": "url",
             "instructions": "",
             "required": 0,
-            "conditional_logic": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6a7263f0c87c4",
+                        "operator": "==",
+                        "value": "url"
+                    }
+                ]
+            ],
             "wrapper": {
                 "width": "",
                 "class": "",
@@ -146,6 +181,64 @@
             "default_value": "",
             "allow_in_bindings": 0,
             "placeholder": ""
+        },
+        {
+            "key": "field_6a7263f8c87c5",
+            "label": "Título del modal",
+            "name": "modal_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6a7263f0c87c4",
+                        "operator": "==",
+                        "value": "modal"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "ELIGIBILITY REQUIREMENTS",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a726402c87c6",
+            "label": "Contenido del modal",
+            "name": "modal_content",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "Pega aquí los requisitos o el contenido que se abrirá en ventana emergente al hacer clic en el link.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6a7263f0c87c4",
+                        "operator": "==",
+                        "value": "modal"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 0
         }
     ],
     "location": [
@@ -169,5 +262,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1785881887
+    "modified": 1796042400
 }

@@ -3,12 +3,16 @@
    Compatible con Classic Shortcodes, ATH Móvil, PayPal, Tickera y WPC Name Your Price.
    ========================================================================== */
 
-/* ---------- Contenedor general ---------- */
+/* ---------- Contenedor general (rompe el límite de 800px de theme.json en Cart/Checkout) ---------- */
+.prcw-wc-page-main .wp-block-post-content > .woocommerce,
+.prcw-wc-page-main .wp-block-post-content > .wp-block-woocommerce-classic-shortcode,
 .wp-block-post-content > .woocommerce,
 .entry-content > .woocommerce,
 .prcw-wc-single-wrap {
-  max-width: 1160px;
-  margin: 0 auto;
+  max-width: 1220px !important;
+  width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
   padding: 40px 20px 80px;
   box-sizing: border-box;
   font-family: "Jost", sans-serif;
@@ -17,11 +21,18 @@
   color: #444444;
 }
 
+.prcw-wc-page-main .wp-block-woocommerce-classic-shortcode > .woocommerce {
+  max-width: 100%;
+  padding: 0;
+}
+
 @media (min-width: 1024px) {
+  .prcw-wc-page-main .wp-block-post-content > .woocommerce,
+  .prcw-wc-page-main .wp-block-post-content > .wp-block-woocommerce-classic-shortcode,
   .wp-block-post-content > .woocommerce,
   .entry-content > .woocommerce,
   .prcw-wc-single-wrap {
-    padding: 64px 24px 100px;
+    padding: 56px 28px 100px;
   }
 }
 
@@ -420,15 +431,37 @@
 .woocommerce-page .cart-collaterals .cart_totals {
   background: #f8f8f8;
   border: 1px solid #eaeaea;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 28px;
   box-sizing: border-box;
+  width: 100%;
+  float: none;
 }
 
-@media (min-width: 768px) {
-  .woocommerce .cart-collaterals .cart_totals,
-  .woocommerce-page .cart-collaterals .cart_totals {
-    width: 44%;
+@media (min-width: 960px) {
+  .woocommerce-cart .woocommerce:has(.woocommerce-cart-form) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(340px, 0.85fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .woocommerce-cart .woocommerce:has(.woocommerce-cart-form) > .woocommerce-notices-wrapper,
+  .woocommerce-cart .woocommerce:has(.woocommerce-cart-form) > .wc-block-components-notice-banner {
+    grid-column: 1 / -1;
+  }
+
+  .woocommerce-cart .woocommerce:has(.woocommerce-cart-form) > .woocommerce-cart-form {
+    grid-column: 1;
+  }
+
+  .woocommerce-cart .woocommerce:has(.woocommerce-cart-form) > .cart-collaterals {
+    grid-column: 2;
+    width: 100%;
+  }
+
+  .woocommerce-cart .woocommerce:has(.woocommerce-cart-form) table.shop_table {
+    margin-bottom: 0;
   }
 }
 
@@ -478,88 +511,162 @@
 /* ==========================================================================
    2. CHECKOUT (/checkout/) + TICKERA + ATH MÓVIL / PAYPAL
    ========================================================================== */
+/* Barra superior compacta para cupón y Express Checkout (Apple Pay / Google Pay) */
+.woocommerce-checkout .woocommerce > .woocommerce-form-coupon-toggle,
+.woocommerce-checkout .woocommerce > form.checkout_coupon,
+.woocommerce-checkout #ppc-button-ppcp-gateway,
+.woocommerce-checkout .wc-ppcp-checkout-container,
+.woocommerce-checkout .wcpay-payment-request-wrapper,
+.woocommerce-checkout #wc-stripe-payment-request-wrapper {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .woocommerce form.checkout_coupon,
 .woocommerce form.login {
   background: #f8f8f8;
   border: 1px solid #eaeaea;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 24px;
-  margin: 0 0 28px;
+  margin: 0 auto 28px;
 }
 
-/* Apila Billing y Additional Notes dentro de la columna izquierda */
+/* Tarjeta izquierda: Billing Details + Additional Notes */
+.woocommerce form.checkout #customer_details,
 .woocommerce form.checkout #customer_details.col2-set {
   width: 100%;
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 10px;
+  padding: 28px 24px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
 
 .woocommerce form.checkout #customer_details.col2-set .col-1,
 .woocommerce form.checkout #customer_details.col2-set .col-2 {
-  float: none;
-  width: 100%;
-  max-width: none;
-  padding: 0;
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
 }
 
 .woocommerce form.checkout #customer_details.col2-set .col-2 {
   margin-top: 28px;
+  padding-top: 24px !important;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* First Name / Last Name 50-50 limpio */
+.woocommerce form.checkout .woocommerce-billing-fields__field-wrapper::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+@media (min-width: 640px) {
+  .woocommerce form.checkout .form-row-first,
+  .woocommerce form.checkout .form-row-last {
+    width: 48.5% !important;
+  }
+
+  .woocommerce form.checkout .form-row-first {
+    float: left !important;
+    clear: left;
+  }
+
+  .woocommerce form.checkout .form-row-last {
+    float: right !important;
+    clear: right;
+  }
+}
+
+.woocommerce form.checkout .form-row-wide {
+  clear: both;
+  width: 100% !important;
 }
 
 /* Campos de asistentes de Tickera Bridge for WooCommerce */
 .woocommerce form.checkout .tickera_additional_info,
 .woocommerce form.checkout .tc-owner-info-wrap {
-  background: #f8f8f8;
+  background: #ffffff;
   border: 1px solid #eaeaea;
-  border-radius: 6px;
-  padding: 24px;
-  margin: 24px 0;
+  border-radius: 10px;
+  padding: 28px 24px;
+  margin: 24px 0 0;
+  box-sizing: border-box;
 }
 
-/* Resumen de orden y métodos de pago */
+/* Tarjeta derecha: Resumen de orden y métodos de pago */
 .woocommerce form.checkout #order_review_heading {
   background: #f8f8f8;
   border: 1px solid #eaeaea;
   border-bottom: 0;
-  border-radius: 8px 8px 0 0;
-  padding: 28px 28px 0;
-  margin: 32px 0 0;
+  border-radius: 10px 10px 0 0;
+  padding: 28px 28px 4px;
+  margin: 28px 0 0;
+  box-sizing: border-box;
 }
 
 .woocommerce form.checkout #order_review {
   background: #f8f8f8;
   border: 1px solid #eaeaea;
   border-top: 0;
-  border-radius: 0 0 8px 8px;
-  padding: 20px 28px 28px;
+  border-radius: 0 0 10px 10px;
+  padding: 16px 28px 28px;
   box-sizing: border-box;
 }
 
+/* Desktop >= 960px: CSS Grid real de 2 columnas (inmune a clear:both de plugins) */
 @media (min-width: 960px) {
   .woocommerce form.checkout {
-    margin-top: 24px;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.3fr) minmax(400px, 0.95fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 44px;
+    align-items: start;
+    margin-top: 28px;
   }
 
+  .woocommerce form.checkout::before,
   .woocommerce form.checkout::after {
-    content: "";
-    display: table;
-    clear: both;
+    display: none !important;
   }
 
-  .woocommerce form.checkout #customer_details,
-  .woocommerce form.checkout #customer_details.col2-set {
-    float: left;
-    width: 55%;
+  .woocommerce form.checkout > * {
+    grid-column: 1;
+    width: 100% !important;
+    max-width: none !important;
+    float: none !important;
+    clear: none !important;
   }
 
-  .woocommerce form.checkout #order_review_heading,
-  .woocommerce form.checkout #order_review {
-    float: right;
-    width: 41%;
-    clear: right;
-    box-sizing: border-box;
+  .woocommerce form.checkout > .woocommerce-NoticeGroup,
+  .woocommerce form.checkout > .woocommerce-error,
+  .woocommerce form.checkout > .wc-block-components-notice-banner {
+    grid-column: 1 / -1;
+    grid-row: 1;
   }
 
-  .woocommerce form.checkout #order_review_heading {
-    margin-top: 0;
+  .woocommerce form.checkout > #customer_details,
+  .woocommerce form.checkout > #customer_details.col2-set {
+    grid-column: 1;
+    grid-row: 2 / span 4;
+    padding: 36px 36px 28px;
+  }
+
+  .woocommerce form.checkout > #order_review_heading {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0 !important;
+  }
+
+  .woocommerce form.checkout > #order_review {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0 !important;
+    align-self: start;
   }
 }
 

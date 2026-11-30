@@ -9,6 +9,9 @@ if ( ! function_exists( 'get_field' ) ) {
 
 $bg          = get_field( 'background_image' );
 $title       = get_field( 'title' );
+if ( $title && function_exists( 'prcw_resolve_dynamic_wc_header_title' ) ) {
+    $title = prcw_resolve_dynamic_wc_header_title( $title );
+}
 $title_color = get_field( 'title_color' ) ?: '#7a7a7a';
 
 $bg_url = $bg ? $bg['url'] : PRCW_THEME_URI . '/assets/images/page-header-default.webp';

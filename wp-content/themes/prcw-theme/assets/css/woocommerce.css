@@ -1,0 +1,815 @@
+/* ==========================================================================
+   PRCW Theme — WooCommerce Native Styles (Cart, Checkout, Order Status, Single Product)
+   Compatible con Classic Shortcodes, ATH Móvil, PayPal, Tickera y WPC Name Your Price.
+   ========================================================================== */
+
+/* ---------- Contenedor general ---------- */
+.wp-block-post-content > .woocommerce,
+.entry-content > .woocommerce,
+.prcw-wc-single-wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+  box-sizing: border-box;
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #444444;
+}
+
+@media (min-width: 1024px) {
+  .wp-block-post-content > .woocommerce,
+  .entry-content > .woocommerce,
+  .prcw-wc-single-wrap {
+    padding: 64px 24px 100px;
+  }
+}
+
+/* ---------- Franja decorativa superior en Single Product ---------- */
+.prcw-wc-single-banner {
+  position: relative;
+  min-height: 140px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #dbffff 100%);
+}
+
+.prcw-wc-single-banner__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/page-header-default.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.71;
+}
+
+.prcw-wc-single-banner__gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0) 60%);
+}
+
+@media (min-width: 768px) {
+  .prcw-wc-single-banner {
+    min-height: 200px;
+  }
+}
+
+/* ---------- Mensajes y alertas globales ---------- */
+.woocommerce-notices-wrapper .woocommerce-message,
+.woocommerce-notices-wrapper .woocommerce-info,
+.woocommerce-notices-wrapper .woocommerce-error,
+.woocommerce .woocommerce-message,
+.woocommerce .woocommerce-info,
+.woocommerce .woocommerce-error {
+  border-top: 0;
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin: 0 0 28px;
+  font-family: "Jost", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #333333;
+  box-shadow: none;
+}
+
+.woocommerce .woocommerce-message::before,
+.woocommerce .woocommerce-info::before,
+.woocommerce .woocommerce-error::before {
+  display: none;
+}
+
+.woocommerce .woocommerce-message {
+  background: #f0fbfc;
+  border-left: 4px solid #43c2d2;
+}
+
+.woocommerce .woocommerce-info {
+  background: #f8f8f8;
+  border-left: 4px solid #43c2d2;
+}
+
+.woocommerce .woocommerce-error {
+  background: #fff5f5;
+  border-left: 4px solid #f04d4f;
+  color: #8a1f21;
+}
+
+.woocommerce .woocommerce-error li {
+  margin: 4px 0;
+}
+
+/* ---------- Botones generales de WooCommerce ---------- */
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit,
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.woocommerce input.button.alt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #444444;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 14px 26px;
+  font-family: "Jost", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
+}
+
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover {
+  background-color: #2b2b2b;
+  color: #ffffff;
+}
+
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.woocommerce input.button.alt,
+.woocommerce #payment #place_order,
+.woocommerce-cart .wc-proceed-to-checkout a.checkout-button {
+  background-color: #f04d4f !important;
+  color: #ffffff !important;
+  padding: 18px 32px;
+  font-size: 15px;
+}
+
+.woocommerce a.button.alt:hover,
+.woocommerce button.button.alt:hover,
+.woocommerce input.button.alt:hover,
+.woocommerce #payment #place_order:hover,
+.woocommerce-cart .wc-proceed-to-checkout a.checkout-button:hover {
+  background-color: #d93c3e !important;
+  color: #ffffff !important;
+}
+
+.woocommerce button.button:disabled,
+.woocommerce button.button.disabled,
+.woocommerce input.button:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed;
+}
+
+/* ---------- Tipografía de títulos internos ---------- */
+.woocommerce h2,
+.woocommerce h3,
+.woocommerce .cart_totals h2,
+.woocommerce-billing-fields h3,
+.woocommerce-additional-fields h3,
+#order_review_heading,
+.woocommerce-order-details__title,
+.woocommerce-column__title {
+  font-family: "League Spartan", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #333333;
+  font-size: 22px;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+
+/* ---------- Inputs, Selects, Select2 y Textareas ---------- */
+.woocommerce form .form-row {
+  padding: 0;
+  margin: 0 0 18px;
+}
+
+.woocommerce form .form-row label {
+  display: block;
+  font-family: "League Spartan", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #606060;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.woocommerce form .form-row .required {
+  color: #f04d4f;
+  text-decoration: none;
+}
+
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+.woocommerce form .form-row select,
+.woocommerce-cart table.cart td.actions .coupon .input-text,
+.select2-container--default .select2-selection--single {
+  width: 100%;
+  box-sizing: border-box;
+  height: auto;
+  min-height: 48px;
+  padding: 13px 16px;
+  background-color: #f4f4f4;
+  border: 1px solid #e4e4e4;
+  border-radius: 4px;
+  font-family: "Jost", sans-serif;
+  font-size: 15px;
+  color: #333333;
+  box-shadow: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.woocommerce form .form-row input.input-text:focus,
+.woocommerce form .form-row textarea:focus,
+.woocommerce form .form-row select:focus {
+  background-color: #ffffff;
+  border-color: #43c2d2;
+  outline: none;
+}
+
+.woocommerce form .form-row textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.select2-container--default .select2-selection--single {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  padding: 0;
+  color: #333333;
+  line-height: 1.4;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 46px;
+  right: 10px;
+}
+
+/* ==========================================================================
+   1. CART (/cart/)
+   ========================================================================== */
+.woocommerce table.shop_table {
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+  border-collapse: collapse;
+  background: #ffffff;
+  margin: 0 0 32px;
+}
+
+.woocommerce table.shop_table thead th {
+  background: #f8f8f8;
+  font-family: "League Spartan", sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #606060;
+  padding: 16px 18px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.woocommerce table.shop_table td {
+  padding: 18px;
+  border-top: 1px solid #f0f0f0;
+  vertical-align: middle;
+  font-size: 15px;
+}
+
+.woocommerce-cart table.cart img {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #eeeeee;
+}
+
+.woocommerce-cart table.cart td.product-name a {
+  font-family: "League Spartan", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: #333333;
+  text-decoration: none;
+}
+
+.woocommerce-cart table.cart td.product-name a:hover {
+  color: #43c2d2;
+}
+
+/* Metadata de ítem (ej. Official Bars o Tickera) */
+.woocommerce td.product-name dl.variation {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: #666666;
+}
+
+.woocommerce td.product-name dl.variation dt {
+  font-weight: 700;
+  color: #444444;
+}
+
+.woocommerce a.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #999999 !important;
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.woocommerce a.remove:hover {
+  background: #f04d4f;
+  color: #ffffff !important;
+}
+
+.woocommerce .quantity .qty {
+  width: 68px;
+  min-height: 42px;
+  padding: 8px;
+  border: 1px solid #e4e4e4;
+  border-radius: 4px;
+  background: #f8f8f8;
+  font-family: "Jost", sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+}
+
+.woocommerce-cart table.cart td.actions {
+  background: #fafafa;
+  padding: 18px;
+}
+
+.woocommerce-cart table.cart td.actions .coupon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.woocommerce-cart table.cart td.actions .coupon .input-text {
+  width: 200px !important;
+  min-height: 44px;
+  padding: 10px 14px;
+  margin: 0;
+  background: #ffffff;
+}
+
+/* Card de Cart Totals */
+.woocommerce .cart-collaterals .cart_totals,
+.woocommerce-page .cart-collaterals .cart_totals {
+  background: #f8f8f8;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .woocommerce .cart-collaterals .cart_totals,
+  .woocommerce-page .cart-collaterals .cart_totals {
+    width: 44%;
+  }
+}
+
+.woocommerce-cart .cart-collaterals .cart_totals table {
+  border: 0;
+  background: transparent;
+  margin-bottom: 20px;
+}
+
+.woocommerce-cart .cart-collaterals .cart_totals table th,
+.woocommerce-cart .cart-collaterals .cart_totals table td {
+  padding: 14px 0;
+  border-top: 1px solid #e4e4e4;
+  background: transparent;
+}
+
+.woocommerce-cart .cart-collaterals .cart_totals tr.order-total th,
+.woocommerce-cart .cart-collaterals .cart_totals tr.order-total td {
+  font-size: 20px;
+  color: #222222;
+}
+
+.woocommerce-cart .wc-proceed-to-checkout {
+  padding: 0;
+}
+
+.woocommerce-cart .wc-proceed-to-checkout a.checkout-button {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Carrito vacío */
+.woocommerce-cart .cart-empty.woocommerce-info {
+  text-align: center;
+  padding: 36px 24px;
+  border-left: 0;
+  border-top: 4px solid #43c2d2;
+  font-size: 18px;
+}
+
+.woocommerce-cart .return-to-shop {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* ==========================================================================
+   2. CHECKOUT (/checkout/) + TICKERA + ATH MÓVIL / PAYPAL
+   ========================================================================== */
+.woocommerce form.checkout_coupon,
+.woocommerce form.login {
+  background: #f8f8f8;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+  padding: 24px;
+  margin: 0 0 28px;
+}
+
+/* Apila Billing y Additional Notes dentro de la columna izquierda */
+.woocommerce form.checkout #customer_details.col2-set {
+  width: 100%;
+}
+
+.woocommerce form.checkout #customer_details.col2-set .col-1,
+.woocommerce form.checkout #customer_details.col2-set .col-2 {
+  float: none;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+.woocommerce form.checkout #customer_details.col2-set .col-2 {
+  margin-top: 28px;
+}
+
+/* Campos de asistentes de Tickera Bridge for WooCommerce */
+.woocommerce form.checkout .tickera_additional_info,
+.woocommerce form.checkout .tc-owner-info-wrap {
+  background: #f8f8f8;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+  padding: 24px;
+  margin: 24px 0;
+}
+
+/* Resumen de orden y métodos de pago */
+.woocommerce form.checkout #order_review_heading {
+  background: #f8f8f8;
+  border: 1px solid #eaeaea;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  padding: 28px 28px 0;
+  margin: 32px 0 0;
+}
+
+.woocommerce form.checkout #order_review {
+  background: #f8f8f8;
+  border: 1px solid #eaeaea;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  padding: 20px 28px 28px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 960px) {
+  .woocommerce form.checkout::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  .woocommerce form.checkout #customer_details {
+    float: left;
+    width: 55%;
+  }
+
+  .woocommerce form.checkout #order_review_heading,
+  .woocommerce form.checkout #order_review {
+    float: right;
+    width: 41%;
+    clear: right;
+    box-sizing: border-box;
+  }
+
+  .woocommerce form.checkout #order_review_heading {
+    margin-top: 0;
+  }
+}
+
+.woocommerce form.checkout table.woocommerce-checkout-review-order-table {
+  background: #ffffff;
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+
+.woocommerce form.checkout table.woocommerce-checkout-review-order-table .order-total th,
+.woocommerce form.checkout table.woocommerce-checkout-review-order-table .order-total td {
+  font-size: 19px;
+  color: #222222;
+}
+
+/* Caja de métodos de pago (#payment) */
+#add_payment_method #payment,
+.woocommerce-cart #payment,
+.woocommerce-checkout #payment {
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+}
+
+#add_payment_method #payment ul.payment_methods,
+.woocommerce-cart #payment ul.payment_methods,
+.woocommerce-checkout #payment ul.payment_methods {
+  padding: 20px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.woocommerce-checkout #payment ul.payment_methods li {
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.woocommerce-checkout #payment ul.payment_methods li label {
+  font-family: "League Spartan", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #333333;
+  cursor: pointer;
+}
+
+.woocommerce-checkout #payment div.payment_box {
+  background-color: #f4f8f9;
+  color: #444444;
+  border-radius: 4px;
+  font-size: 14px;
+  padding: 14px 16px;
+  margin: 10px 0 14px;
+}
+
+.woocommerce-checkout #payment div.payment_box::before {
+  border-bottom-color: #f4f8f9;
+}
+
+.woocommerce-checkout #payment div.form-row {
+  padding: 20px;
+  margin: 0;
+}
+
+.woocommerce-checkout #payment #place_order {
+  width: 100%;
+  float: none;
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   3. ORDER RECEIVED / THANK YOU & FAILED / ORDER PAY
+   ========================================================================== */
+.woocommerce .woocommerce-order {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.woocommerce .woocommerce-thankyou-order-received {
+  background: #f0fbfc;
+  border: 1px solid #cdeff3;
+  border-top: 4px solid #43c2d2;
+  border-radius: 6px;
+  padding: 24px 28px;
+  margin: 0 0 28px;
+  font-family: "League Spartan", sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: #2b5a61;
+  text-align: center;
+}
+
+/* Estado Failed */
+.woocommerce .woocommerce-thankyou-order-failed {
+  background: #fff5f5;
+  border: 1px solid #f7c6c7;
+  border-top: 4px solid #f04d4f;
+  border-radius: 6px;
+  padding: 24px 28px;
+  margin: 0 0 20px;
+  font-size: 16px;
+  color: #8a1f21;
+  text-align: center;
+}
+
+.woocommerce .woocommerce-thankyou-order-failed-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 32px;
+}
+
+.woocommerce .woocommerce-thankyou-order-failed-actions a.button.pay {
+  background-color: #f04d4f !important;
+  color: #ffffff !important;
+  padding: 16px 36px;
+}
+
+/* Resumen superior en tarjetas (Order #, Date, Total, Method) */
+.woocommerce ul.order_details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.woocommerce ul.order_details::before,
+.woocommerce ul.order_details::after {
+  display: none;
+}
+
+.woocommerce ul.order_details li {
+  float: none;
+  margin: 0;
+  padding: 16px 18px;
+  background: #f8f8f8;
+  border: 1px solid #eaeaea;
+  border-right: 1px solid #eaeaea;
+  border-radius: 6px;
+  font-family: "League Spartan", sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #7a7a7a;
+}
+
+.woocommerce ul.order_details li strong {
+  display: block;
+  margin-top: 6px;
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: none;
+  color: #222222;
+}
+
+.woocommerce .woocommerce-customer-details address {
+  background: #f8f8f8;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+  padding: 20px 24px;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+/* Endpoint Reintentar Pago (/checkout/order-pay/...) */
+.woocommerce form#order_review {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #f8f8f8;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  padding: 28px;
+}
+
+/* ==========================================================================
+   4. SINGLE PRODUCT (/product/...) + WPC NAME YOUR PRICE
+   ========================================================================== */
+.single-product div.product {
+  background: #ffffff;
+}
+
+.single-product div.product .product_title {
+  font-family: "League Spartan", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(28px, 3.5vw, 40px);
+  line-height: 1.15;
+  color: #333333;
+  margin: 0 0 12px;
+}
+
+.single-product div.product p.price,
+.single-product div.product span.price {
+  font-family: "Jost", sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: #f04d4f;
+  margin: 0 0 20px;
+}
+
+.single-product div.product .woocommerce-product-details__short-description {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #606060;
+  margin-bottom: 24px;
+}
+
+.single-product div.product form.cart {
+  background: #f8f8f8;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.single-product div.product form.cart .single_add_to_cart_button {
+  min-height: 48px;
+  padding: 15px 32px;
+}
+
+/* Soporte WPC Name Your Price en ficha individual */
+.single-product div.product .woonp {
+  margin-bottom: 16px;
+}
+
+.single-product div.product .woonp label {
+  display: block;
+  font-family: "League Spartan", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: #444444;
+  margin-bottom: 8px;
+}
+
+.single-product div.product .woonp-input {
+  width: 100%;
+  max-width: 240px;
+  padding: 12px 16px;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+}
+
+.single-product div.product .product_meta {
+  font-size: 13px;
+  color: #888888;
+  border-top: 1px solid #eeeeee;
+  padding-top: 14px;
+}
+
+/* Tabs de descripción del producto */
+.woocommerce div.product .woocommerce-tabs ul.tabs {
+  padding: 0;
+  margin: 0 0 24px;
+  border-bottom: 1px solid #e4e4e4;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs::before {
+  border-bottom: 0;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li {
+  background: #f4f4f4;
+  border: 1px solid #e4e4e4;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  margin: 0 6px 0 0;
+  padding: 0;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li::before,
+.woocommerce div.product .woocommerce-tabs ul.tabs li::after {
+  display: none;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li a {
+  padding: 12px 22px;
+  font-family: "League Spartan", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #666666;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active {
+  background: #ffffff;
+  border-top: 3px solid #43c2d2;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active a {
+  color: #222222;
+}
+
+/* ==========================================================================
+   5. MINI-CART DRAWER EN EL HEADER
+   ========================================================================== */
+.wc-block-mini-cart__footer .wc-block-mini-cart__footer-actions .wc-block-components-button.wc-block-mini-cart__footer-checkout {
+  background-color: #f04d4f;
+  color: #ffffff;
+  border-radius: 4px;
+  font-family: "Jost", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+}

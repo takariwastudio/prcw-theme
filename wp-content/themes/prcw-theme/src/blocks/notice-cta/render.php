@@ -68,23 +68,21 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'prcw-noti
     >
       <div class="prcw-notice-cta__modal-overlay" data-modal-close></div>
       <div class="prcw-notice-cta__modal-dialog">
-        <div class="prcw-notice-cta__modal-header">
+        <button type="button" class="prcw-notice-cta__modal-close" aria-label="<?php esc_attr_e( 'Cerrar', 'prcw-theme' ); ?>" data-modal-close>
+          &times;
+        </button>
+        <div class="prcw-notice-cta__modal-scroll">
           <?php if ( $modal_title ) : ?>
             <h3 id="<?php echo esc_attr( $modal_uid . '-title' ); ?>" class="prcw-notice-cta__modal-title">
               <?php echo esc_html( $modal_title ); ?>
             </h3>
-          <?php else : ?>
-            <span></span>
           <?php endif; ?>
-          <button type="button" class="prcw-notice-cta__modal-close" aria-label="<?php esc_attr_e( 'Cerrar', 'prcw-theme' ); ?>" data-modal-close>
-            &times;
-          </button>
+          <?php if ( $modal_content ) : ?>
+            <div class="prcw-notice-cta__modal-body">
+              <?php echo wp_kses_post( $modal_content ); ?>
+            </div>
+          <?php endif; ?>
         </div>
-        <?php if ( $modal_content ) : ?>
-          <div class="prcw-notice-cta__modal-body">
-            <?php echo wp_kses_post( $modal_content ); ?>
-          </div>
-        <?php endif; ?>
       </div>
     </div>
   <?php endif; ?>

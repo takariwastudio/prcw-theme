@@ -70,11 +70,12 @@
   &__modal {
     position: fixed;
     inset: 0;
-    z-index: 99999;
+    z-index: 999999;
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 20px 16px;
+    box-sizing: border-box;
 
     &.is-open {
       display: flex;
@@ -82,9 +83,9 @@
   }
 
   &__modal-overlay {
-    position: absolute;
+    position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.65);
   }
 
   &__modal-dialog {
@@ -92,71 +93,100 @@
     z-index: 1;
     background: #ffffff;
     width: 100%;
-    max-width: 760px;
-    max-height: 85vh;
+    max-width: 920px;
+    max-height: calc(100vh - 60px);
     display: flex;
     flex-direction: column;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
     text-align: left;
   }
 
-  &__modal-header {
+  &__modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 24px 28px 16px;
-    border-bottom: 1px solid #e4e4e4;
-  }
-
-  &__modal-title {
-    margin: 0;
-    font-family: "League Spartan", sans-serif;
-    font-weight: 800;
-    text-transform: uppercase;
-    color: var(--wp--preset--color--teal, #43c3d2);
-    font-size: var(--wp--preset--font-size--lg);
-    line-height: 1.2;
-  }
-
-  &__modal-close {
-    background: none;
-    border: 0;
-    padding: 4px 8px;
-    font-size: 32px;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid transparent;
+    padding: 0;
+    font-size: 28px;
     line-height: 1;
-    color: #7a7a7a;
+    color: #222222;
     cursor: pointer;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: #f04d4f;
+      border-color: #cccccc;
+      outline: none;
     }
   }
 
-  &__modal-body {
-    padding: 24px 28px 32px;
+  &__modal-scroll {
+    padding: 40px 28px 36px;
     overflow-y: auto;
+  }
+
+  &__modal-title {
+    margin: 0 0 28px;
+    padding-right: 28px;
+    font-family: "League Spartan", sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--wp--preset--color--teal, #43c2d2);
+    font-size: clamp(20px, 2.2vw, 24px);
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+  }
+
+  &__modal-body {
     font-family: "Jost", sans-serif;
-    font-size: var(--wp--preset--font-size--base);
-    line-height: 1.6;
-    color: #444444;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #333333;
 
     p {
-      margin: 0 0 16px;
+      margin: 0 0 18px;
 
       &:last-child {
         margin-bottom: 0;
       }
     }
 
-    ul,
-    ol {
-      margin: 0 0 16px;
-      padding-left: 24px;
+    ul {
+      list-style: none !important;
+      margin: 0 0 32px;
+      padding: 0 !important;
+
+      li {
+        position: relative;
+        padding-left: 22px;
+        margin-bottom: 18px;
+
+        &::before {
+          content: "\25B8";
+          position: absolute;
+          left: 0;
+          top: 0;
+          color: #222222;
+          font-size: 15px;
+          line-height: 1.65;
+        }
+      }
     }
 
-    li {
-      margin-bottom: 8px;
+    ol {
+      margin: 0 0 24px;
+      padding-left: 24px;
+
+      li {
+        margin-bottom: 12px;
+      }
     }
 
     h2,
@@ -165,8 +195,11 @@
       font-family: "League Spartan", sans-serif;
       font-weight: 800;
       text-transform: uppercase;
-      color: #333333;
-      margin: 20px 0 10px;
+      color: var(--wp--preset--color--teal, #43c2d2);
+      font-size: clamp(20px, 2.2vw, 24px);
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+      margin: 32px 0 16px;
     }
   }
 
@@ -174,12 +207,16 @@
   @media (min-width: 1024px) {
     padding: 60px 16px;
 
-    &__modal-header {
-      padding: 28px 40px 20px;
-    }
-
-    &__modal-body {
-      padding: 28px 40px 36px;
+    &__modal-scroll {
+      padding: 56px 64px 48px;
     }
   }
+}
+
+.admin-bar .prcw-notice-cta__modal {
+  padding-top: 52px;
+}
+
+.admin-bar .prcw-notice-cta__modal-dialog {
+  max-height: calc(100vh - 92px);
 }

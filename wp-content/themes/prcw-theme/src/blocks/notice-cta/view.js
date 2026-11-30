@@ -1,4 +1,22 @@
 (function () {
+  function sanitizeModalBullets(modal) {
+    if (!modal || modal.dataset.bulletsCleaned === "1") {
+      return;
+    }
+    modal.dataset.bulletsCleaned = "1";
+    const items = modal.querySelectorAll(".prcw-notice-cta__modal-body ul li");
+    items.forEach((li) => {
+      const walker = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
+      const firstText = walker.nextNode();
+      if (firstText && firstText.nodeValue) {
+        firstText.nodeValue = firstText.nodeValue.replace(
+          /^\s*[\u25B8\u25B6\u2023\u25BA]\s*/,
+          "",
+        );
+      }
+    });
+  }
+
   function closeModal(modal) {
     if (!modal) {
       return;
@@ -23,6 +41,10 @@
       const modalId = trigger.getAttribute("aria-controls");
       const modal = modalId ? document.getElementById(modalId) : null;
       if (modal) {
+        if (modal.parentNode !== document.body) {
+          document.body.appendChild(modal);
+        }
+        sanitizeModalBullets(modal);
         modal.removeAttribute("hidden");
         modal.classList.add("is-open");
         trigger.setAttribute("aria-expanded", "true");

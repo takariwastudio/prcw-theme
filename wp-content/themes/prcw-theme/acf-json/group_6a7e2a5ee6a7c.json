@@ -200,6 +200,106 @@
                     ],
                     "min": "",
                     "max": ""
+                },
+                "layout_6a7e2c10aea40": {
+                    "key": "layout_6a7e2c10aea40",
+                    "name": "accordion",
+                    "label": "Accordion (Desplegables)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_6a7e2c20aea41",
+                            "label": "Secciones desplegables",
+                            "name": "items",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "pagination": 0,
+                            "min": 0,
+                            "max": 0,
+                            "collapsed": "field_6a7e2c30aea42",
+                            "button_label": "Agregar sección",
+                            "rows_per_page": 20,
+                            "sub_fields": [
+                                {
+                                    "key": "field_6a7e2c30aea42",
+                                    "label": "Título",
+                                    "name": "title",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "75",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "placeholder": "U.S. SHIPPING DESTINATIONS & SPEEDS",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_6a7e2c20aea41"
+                                },
+                                {
+                                    "key": "field_6a7e2c40aea43",
+                                    "label": "Abierto por defecto",
+                                    "name": "open_by_default",
+                                    "aria-label": "",
+                                    "type": "true_false",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "25",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "message": "",
+                                    "default_value": 0,
+                                    "allow_in_bindings": 0,
+                                    "ui": 1,
+                                    "ui_on_text": "Sí",
+                                    "ui_off_text": "No",
+                                    "parent_repeater": "field_6a7e2c20aea41"
+                                },
+                                {
+                                    "key": "field_6a7e2c50aea44",
+                                    "label": "Contenido",
+                                    "name": "content",
+                                    "aria-label": "",
+                                    "type": "wysiwyg",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "allow_in_bindings": 0,
+                                    "tabs": "all",
+                                    "toolbar": "full",
+                                    "media_upload": 0,
+                                    "delay": 0,
+                                    "parent_repeater": "field_6a7e2c20aea41"
+                                }
+                            ]
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
                 }
             },
             "min": "",
@@ -228,5 +328,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1786653647
+    "modified": 1796069500
 }

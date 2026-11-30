@@ -60,10 +60,10 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'prcw-foot
         <?php if ( $fb_url || $ig_url ) : ?>
           <ul class="prcw-footer__social">
             <?php if ( $fb_url ) : ?>
-              <li><a href="<?php echo esc_url( $fb_url ); ?>" aria-label="Facebook"><span class="dashicons dashicons-facebook-alt"></span></a></li>
+              <li><a href="<?php echo esc_url( $fb_url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><?php echo function_exists( 'prcw_render_icon' ) ? prcw_render_icon( 'facebook' ) : 'FB'; ?></a></li>
             <?php endif; ?>
             <?php if ( $ig_url ) : ?>
-              <li><a href="<?php echo esc_url( $ig_url ); ?>" aria-label="Instagram"><span class="dashicons dashicons-instagram"></span></a></li>
+              <li><a href="<?php echo esc_url( $ig_url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><?php echo function_exists( 'prcw_render_icon' ) ? prcw_render_icon( 'instagram' ) : 'IG'; ?></a></li>
             <?php endif; ?>
           </ul>
         <?php endif; ?>

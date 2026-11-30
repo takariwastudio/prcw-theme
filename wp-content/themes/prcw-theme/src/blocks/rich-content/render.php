@@ -52,6 +52,31 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'prcw-rich
           <?php echo wp_kses_post( $content ); ?>
         </div>
 
+      <?php elseif ( 'accordion' === $piece['acf_fc_layout'] ) :
+        $acc_items = $piece['items'] ?? array();
+        if ( empty( $acc_items ) || ! is_array( $acc_items ) ) continue;
+      ?>
+        <div class="prcw-rich-content__accordion">
+          <?php foreach ( $acc_items as $acc ) :
+            $acc_title   = $acc['title'] ?? '';
+            $acc_content = $acc['content'] ?? '';
+            $acc_open    = ! empty( $acc['open_by_default'] );
+            if ( ! $acc_title && ! $acc_content ) continue;
+          ?>
+            <details class="prcw-rich-content__acc-item" <?php echo $acc_open ? 'open' : ''; ?>>
+              <summary class="prcw-rich-content__acc-header">
+                <span class="prcw-rich-content__acc-icon" aria-hidden="true"></span>
+                <span class="prcw-rich-content__acc-title"><?php echo esc_html( $acc_title ); ?></span>
+              </summary>
+              <?php if ( $acc_content ) : ?>
+                <div class="prcw-rich-content__acc-body">
+                  <?php echo wp_kses_post( $acc_content ); ?>
+                </div>
+              <?php endif; ?>
+            </details>
+          <?php endforeach; ?>
+        </div>
+
       <?php endif; ?>
 
     <?php endforeach; ?>

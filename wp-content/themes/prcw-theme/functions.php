@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'PRCW_THEME_VERSION', '1.1.6' );
+define( 'PRCW_THEME_VERSION', '1.1.7' );
 define( 'PRCW_THEME_DIR', get_template_directory() );
 define( 'PRCW_THEME_URI', get_template_directory_uri() );
 

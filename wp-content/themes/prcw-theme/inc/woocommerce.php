@@ -110,7 +110,7 @@ function prcw_tip_jar_button_text( $text, $product ) {
         return $text;
     }
 
-    $tip_jar_product_id = function_exists( 'prcw_get_tip_jar_product_id' ) ? prcw_get_tip_jar_product_id() : 327;
+    $tip_jar_product_id = function_exists( 'prcw_get_tip_jar_product_id' ) ? prcw_get_tip_jar_product_id() : 95582;
     if ( $tip_jar_product_id > 0 && (int) $product->get_id() === $tip_jar_product_id ) {
         return __( 'ADD DONATION', 'prcw-theme' );
     }

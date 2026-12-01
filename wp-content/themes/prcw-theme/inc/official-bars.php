@@ -41,8 +41,8 @@ function prcw_bar_subscription_redirect_to_checkout( $url ) {
 
     if ( isset( $_GET['add-to-cart'] ) ) {
         $product_id  = absint( wp_unslash( $_GET['add-to-cart'] ) );
-        $new_id      = function_exists( 'prcw_get_bar_new_product_id' ) ? prcw_get_bar_new_product_id() : 143;
-        $renewal_id  = function_exists( 'prcw_get_bar_renewal_product_id' ) ? prcw_get_bar_renewal_product_id() : 144;
+        $new_id      = function_exists( 'prcw_get_bar_new_product_id' ) ? prcw_get_bar_new_product_id() : 119926;
+        $renewal_id  = function_exists( 'prcw_get_bar_renewal_product_id' ) ? prcw_get_bar_renewal_product_id() : 119930;
         $allowed_ids = array_filter( array( $new_id, $renewal_id ) );
 
         if ( $product_id > 0 && in_array( $product_id, $allowed_ids, true ) ) {
@@ -64,8 +64,8 @@ function prcw_official_bars_script() {
     }
 
     $locationiq_key     = prcw_get_locationiq_api_key();
-    $new_product_id     = function_exists( 'prcw_get_bar_new_product_id' ) ? prcw_get_bar_new_product_id() : 143;
-    $renewal_product_id = function_exists( 'prcw_get_bar_renewal_product_id' ) ? prcw_get_bar_renewal_product_id() : 144;
+    $new_product_id     = function_exists( 'prcw_get_bar_new_product_id' ) ? prcw_get_bar_new_product_id() : 119926;
+    $renewal_product_id = function_exists( 'prcw_get_bar_renewal_product_id' ) ? prcw_get_bar_renewal_product_id() : 119930;
     $wc_active          = class_exists( 'WooCommerce' );
     ?>
     <script>

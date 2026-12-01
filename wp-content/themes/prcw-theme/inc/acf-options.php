@@ -74,9 +74,9 @@ add_action( 'acf/init', function() {
                     'label'         => 'Official Bars — New Subscription Product ID',
                     'name'          => 'bar_new_product_id',
                     'type'          => 'number',
-                    'instructions'  => 'ID del producto en WooCommerce para nueva suscripción de Official Bars (fallback: 143).',
+                    'instructions'  => 'ID del producto en WooCommerce para nueva suscripción de Official Bars (default: 119926).',
                     'required'      => 0,
-                    'default_value' => 143,
+                    'default_value' => 119926,
                     'min'           => 1,
                     'step'          => 1,
                     'wrapper'       => array( 'width' => '33' ),
@@ -86,9 +86,9 @@ add_action( 'acf/init', function() {
                     'label'         => 'Official Bars — Subscription Renewal Product ID',
                     'name'          => 'bar_renewal_product_id',
                     'type'          => 'number',
-                    'instructions'  => 'ID del producto en WooCommerce para renovación de Official Bars (fallback: 144).',
+                    'instructions'  => 'ID del producto en WooCommerce para renovación de Official Bars (default: 119930).',
                     'required'      => 0,
-                    'default_value' => 144,
+                    'default_value' => 119930,
                     'min'           => 1,
                     'step'          => 1,
                     'wrapper'       => array( 'width' => '33' ),
@@ -98,9 +98,9 @@ add_action( 'acf/init', function() {
                     'label'         => 'Tip Jar (Donation) Product ID',
                     'name'          => 'tip_jar_product_id',
                     'type'          => 'number',
-                    'instructions'  => 'ID del producto en WooCommerce para donaciones / Tip Jar (fallback: 327).',
+                    'instructions'  => 'ID del producto en WooCommerce para donaciones / Tip Jar (default: 95582).',
                     'required'      => 0,
-                    'default_value' => 327,
+                    'default_value' => 95582,
                     'min'           => 1,
                     'step'          => 1,
                     'wrapper'       => array( 'width' => '34' ),
@@ -210,13 +210,13 @@ function prcw_resolve_product_id( $field_name, $constant_name, $filter_name, $de
 }
 
 function prcw_get_bar_new_product_id() {
-    return prcw_resolve_product_id( 'bar_new_product_id', 'PRCW_BAR_NEW_PRODUCT_ID', 'prcw_bar_new_product_id', 143 );
+    return prcw_resolve_product_id( 'bar_new_product_id', 'PRCW_BAR_NEW_PRODUCT_ID', 'prcw_bar_new_product_id', 119926 );
 }
 
 function prcw_get_bar_renewal_product_id() {
-    return prcw_resolve_product_id( 'bar_renewal_product_id', 'PRCW_BAR_RENEWAL_PRODUCT_ID', 'prcw_bar_renewal_product_id', 144 );
+    return prcw_resolve_product_id( 'bar_renewal_product_id', 'PRCW_BAR_RENEWAL_PRODUCT_ID', 'prcw_bar_renewal_product_id', 119930 );
 }
 
 function prcw_get_tip_jar_product_id() {
-    return prcw_resolve_product_id( 'tip_jar_product_id', 'PRCW_TIP_JAR_PRODUCT_ID', 'prcw_tip_jar_product_id', 327 );
+    return prcw_resolve_product_id( 'tip_jar_product_id', 'PRCW_TIP_JAR_PRODUCT_ID', 'prcw_tip_jar_product_id', 95582 );
 }

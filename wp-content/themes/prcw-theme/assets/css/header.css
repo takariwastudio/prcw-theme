@@ -33,13 +33,24 @@
 }
 
 /* El menú de navegación se oculta detrás del overlay en mobile (comportamiento nativo del bloque) */
+.prcw-header__nav .wp-block-navigation__container {
+  column-gap: clamp(18px, 2vw, 34px) !important;
+  row-gap: 10px !important;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .prcw-header__nav .wp-block-navigation__container,
+.prcw-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+  row-gap: 20px !important;
+}
+
 .prcw-header__nav a {
   font-family: "League Spartan", sans-serif;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: -0.5px;
-  font-size: var(--wp--preset--font-size--base);
-transition: color 0.2s ease;
+  letter-spacing: -0.3px;
+  font-size: clamp(16px, 1.15vw, 20px);
+  white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
 .prcw-header__nav .wp-block-navigation-item__content:hover,
@@ -98,14 +109,14 @@ transition: color 0.2s ease;
   }
 }
 
-/* ===== Desktop — replica el spacing exacto del diseño Figma ===== */
+/* ===== Desktop — espaciado amplio en pantallas grandes ===== */
 @media (min-width: 1280px) {
   .prcw-header__inner {
     padding: 20px 60px;
   }
 
-  .prcw-header__nav a {
-    letter-spacing: -1px;
+  .prcw-header__nav .wp-block-navigation__container {
+    column-gap: clamp(24px, 2.2vw, 38px) !important;
   }
 }
 

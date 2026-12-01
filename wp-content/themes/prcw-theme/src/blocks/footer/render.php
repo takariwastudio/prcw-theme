@@ -8,36 +8,42 @@ $logo             = $has_acf ? get_field( 'footer_logo', 'option' ) : null;
 $copyright        = $has_acf ? get_field( 'footer_copyright_text', 'option' ) : '';
 $terms_label      = $has_acf ? get_field( 'footer_terms_label', 'option' ) : '';
 $terms_url        = $has_acf ? get_field( 'footer_terms_url', 'option' ) : '';
+$enable_nl        = $has_acf ? get_field( 'footer_enable_newsletter', 'option' ) : true;
+if ( null === $enable_nl || '' === $enable_nl ) {
+    $enable_nl = true;
+}
 $nl_heading       = $has_acf ? get_field( 'footer_newsletter_heading', 'option' ) : '';
 $nl_text          = $has_acf ? get_field( 'footer_newsletter_text', 'option' ) : '';
 $newsletter_form  = $has_acf ? get_field( 'footer_mailchimp_shortcode', 'option' ) : null;
 $newsletter_html  = function_exists( 'prcw_render_cf7_form' ) ? prcw_render_cf7_form( $newsletter_form ) : '';
-$privacy_url      = $has_acf ? get_field( 'footer_privacy_url', 'option' ) : '';
-$consent_text     = $has_acf ? get_field( 'footer_consent_text', 'option' ) : '';
 $fb_url           = $has_acf ? get_field( 'footer_social_facebook', 'option' ) : '';
 $ig_url           = $has_acf ? get_field( 'footer_social_instagram', 'option' ) : '';
+
+$show_newsletter = $enable_nl && ( $nl_heading || $nl_text || $newsletter_html );
 
 $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'prcw-footer' ) );
 ?>
 <footer <?php echo $wrapper_attributes; ?>>
 
-  <div id="newsletter" class="prcw-footer__newsletter">
-    <div class="prcw-footer__newsletter-inner">
-      <?php if ( $nl_heading ) : ?>
-        <h3 class="prcw-footer__nl-heading"><?php echo esc_html( $nl_heading ); ?></h3>
-      <?php endif; ?>
+  <?php if ( $show_newsletter ) : ?>
+    <div id="newsletter" class="prcw-footer__newsletter">
+      <div class="prcw-footer__newsletter-inner">
+        <?php if ( $nl_heading ) : ?>
+          <h3 class="prcw-footer__nl-heading"><?php echo esc_html( $nl_heading ); ?></h3>
+        <?php endif; ?>
 
-      <?php if ( $nl_text ) : ?>
-        <p class="prcw-footer__nl-text"><?php echo esc_html( $nl_text ); ?></p>
-      <?php endif; ?>
+        <?php if ( $nl_text ) : ?>
+          <p class="prcw-footer__nl-text"><?php echo esc_html( $nl_text ); ?></p>
+        <?php endif; ?>
 
-      <div class="prcw-footer__form">
         <?php if ( $newsletter_html ) : ?>
-          <?php echo $newsletter_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered by CF7 shortcode ?>
+          <div class="prcw-footer__form">
+            <?php echo $newsletter_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered by CF7 shortcode ?>
+          </div>
         <?php endif; ?>
       </div>
     </div>
-  </div>
+  <?php endif; ?>
 
   <div class="prcw-footer__bar">
     <div class="prcw-footer__bar-inner">

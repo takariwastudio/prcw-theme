@@ -121,6 +121,57 @@ add_action( 'acf/init', function() {
             'label_placement'       => 'top',
             'instruction_placement' => 'label',
         ) );
+
+        acf_add_local_field_group( array(
+            'key'   => 'group_prcw_mailchimp_settings',
+            'title' => 'Mailchimp Newsletter (Opcional)',
+            'fields' => array(
+                array(
+                    'key'          => 'field_prcw_mailchimp_api_key',
+                    'label'        => 'Mailchimp API Key (Opcional)',
+                    'name'         => 'mailchimp_api_key',
+                    'type'         => 'password',
+                    'instructions' => 'Pega tu API Key de Mailchimp (ej. xxxx-us21) cuando la tengas lista. Mientras esté vacía, el formulario del Footer sigue funcionando normalmente vía Contact Form 7.',
+                    'required'     => 0,
+                    'wrapper'      => array( 'width' => '45' ),
+                ),
+                array(
+                    'key'          => 'field_prcw_mailchimp_list_id',
+                    'label'        => 'Mailchimp Audience / List ID (Opcional)',
+                    'name'         => 'mailchimp_list_id',
+                    'type'         => 'text',
+                    'instructions' => 'ID de la audiencia/lista en Mailchimp (Audience → Settings → Audience name and defaults → Audience ID).',
+                    'required'     => 0,
+                    'placeholder'  => 'ej. a1b2c3d4e5',
+                    'wrapper'      => array( 'width' => '35' ),
+                ),
+                array(
+                    'key'           => 'field_prcw_mailchimp_double_optin',
+                    'label'         => 'Double Opt-In',
+                    'name'          => 'mailchimp_double_optin',
+                    'type'          => 'true_false',
+                    'instructions'  => 'Si se activa, Mailchimp enviará correo de confirmación al suscriptor.',
+                    'required'      => 0,
+                    'default_value' => 0,
+                    'ui'            => 1,
+                    'wrapper'       => array( 'width' => '20' ),
+                ),
+            ),
+            'location' => array(
+                array(
+                    array(
+                        'param'    => 'options_page',
+                        'operator' => '==',
+                        'value'    => 'prcw-settings',
+                    ),
+                ),
+            ),
+            'menu_order'            => 20,
+            'position'              => 'normal',
+            'style'                 => 'default',
+            'label_placement'       => 'top',
+            'instruction_placement' => 'label',
+        ) );
     }
 } );
 

@@ -89,6 +89,27 @@
             "placeholder": ""
         },
         {
+            "key": "field_6a47f53821d50",
+            "label": "Mostrar sección Newsletter (Mailing List)",
+            "name": "footer_enable_newsletter",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Puedes apagar esta franja temporalmente o dejarla activa con Contact Form 7 mientras agregas las keys opcionales de Mailchimp en PRCW Settings.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "Sí",
+            "ui_off_text": "No"
+        },
+        {
             "key": "field_6a47f54021d5c",
             "label": "Título newsletter",
             "name": "footer_newsletter_heading",
@@ -102,10 +123,10 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
+            "default_value": "JOIN OUR MAILING LIST!",
             "maxlength": "",
             "allow_in_bindings": 0,
-            "placeholder": "",
+            "placeholder": "JOIN OUR MAILING LIST!",
             "prepend": "",
             "append": ""
         },
@@ -123,16 +144,16 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
+            "default_value": "Don't miss out on our latest events, news, and exclusive updates. Sign up now to stay connected!",
             "maxlength": "",
             "allow_in_bindings": 0,
-            "rows": "",
+            "rows": 2,
             "placeholder": "",
             "new_lines": ""
         },
         {
             "key": "field_6a47f56a21d5e",
-            "label": "Formulario de Newsletter (CF7)",
+            "label": "Formulario de Newsletter (CF7 — Opcional)",
             "name": "footer_mailchimp_shortcode",
             "aria-label": "",
             "type": "post_object",
@@ -151,7 +172,7 @@
             "taxonomy": "",
             "return_format": "object",
             "multiple": 0,
-            "allow_null": 0,
+            "allow_null": 1,
             "allow_in_bindings": 0,
             "bidirectional": 0,
             "ui": 1,
@@ -254,5 +275,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1786108963
+    "modified": 1796129900
 }

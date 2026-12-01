@@ -34,7 +34,7 @@
             "name": "footer_copyright_text",
             "aria-label": "",
             "type": "text",
-            "instructions": "",
+            "instructions": "Usa {year} para que el año actual se actualice solo cada 1 de enero (o déjalo vacío para mostrar automáticamente: © 2019–{year} PUERTO RICO COCKTAIL WEEK).",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -42,10 +42,10 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
+            "default_value": "© 2019–{year} PUERTO RICO COCKTAIL WEEK",
             "maxlength": "",
             "allow_in_bindings": 0,
-            "placeholder": "",
+            "placeholder": "© 2019–{year} PUERTO RICO COCKTAIL WEEK",
             "prepend": "",
             "append": ""
         },
@@ -275,5 +275,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796129900
+    "modified": 1796131800
 }

@@ -5,7 +5,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $has_acf          = function_exists( 'get_field' );
 $logo             = $has_acf ? get_field( 'footer_logo', 'option' ) : null;
-$copyright        = $has_acf ? get_field( 'footer_copyright_text', 'option' ) : '';
+$current_year     = function_exists( 'wp_date' ) ? wp_date( 'Y' ) : gmdate( 'Y' );
+$raw_copyright    = $has_acf ? trim( (string) get_field( 'footer_copyright_text', 'option' ) ) : '';
+if ( '' === $raw_copyright ) {
+    $raw_copyright = '© 2019–{year} PUERTO RICO COCKTAIL WEEK';
+}
+$copyright        = str_ireplace( array( '{year}', '[year]', '%year%' ), $current_year, $raw_copyright );
 $terms_label      = $has_acf ? get_field( 'footer_terms_label', 'option' ) : '';
 $terms_url        = $has_acf ? get_field( 'footer_terms_url', 'option' ) : '';
 $enable_nl        = $has_acf ? get_field( 'footer_enable_newsletter', 'option' ) : true;

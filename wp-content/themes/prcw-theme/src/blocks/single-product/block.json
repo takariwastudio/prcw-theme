@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "prcw/single-product",
+  "title": "PRCW Single Product",
+  "category": "prcw-blocks",
+  "icon": "tickets-alt",
+  "description": "Ficha individual moderna de producto/evento para WooCommerce con soporte completo de plugins PRCW.",
+  "acf": { "mode": "preview", "renderTemplate": "render.php" },
+  "supports": { "align": ["full"] },
+  "textdomain": "prcw-theme",
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "editorStyle": "file:./index.css"
+}

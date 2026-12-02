@@ -30,6 +30,19 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'prcw-foot
 ?>
 <footer <?php echo $wrapper_attributes; ?>>
 
+  <?php
+  if ( function_exists( 'prcw_should_render_global_sponsors' ) && prcw_should_render_global_sponsors() && function_exists( 'prcw_get_global_sponsors_config' ) && function_exists( 'prcw_render_sponsors_markup' ) ) {
+      $gs_cfg = prcw_get_global_sponsors_config();
+      if ( ! empty( $gs_cfg['sponsors'] ) ) {
+          if ( function_exists( 'generate_block_asset_handle' ) ) {
+              wp_enqueue_style( generate_block_asset_handle( 'prcw/sponsors', 'style' ) );
+              wp_enqueue_script( generate_block_asset_handle( 'prcw/sponsors', 'viewScript' ) );
+          }
+          prcw_render_sponsors_markup( $gs_cfg['title'], $gs_cfg['sponsors'], $gs_cfg['autoplay_ms'] );
+      }
+  }
+  ?>
+
   <?php if ( $show_newsletter ) : ?>
     <div id="newsletter" class="prcw-footer__newsletter">
       <div class="prcw-footer__newsletter-inner">

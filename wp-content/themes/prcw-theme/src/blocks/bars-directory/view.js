@@ -35,8 +35,20 @@ const createPopupContent = (point) => {
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".prcw-bars-directory").forEach((block) => {
     const mapEl = block.querySelector(".prcw-bars-directory__map");
+    const regionBtns = block.querySelectorAll(
+      ".prcw-bars-directory__region-btn",
+    );
+    const filtersWrap = block.querySelector(".prcw-bars-directory__filters");
     const filters = block.querySelectorAll(".prcw-bars-directory__filter");
     const cards = block.querySelectorAll(".prcw-bars-directory__card");
+
+    let activeRegion =
+      block.getAttribute("data-default-region") ||
+      block
+        .querySelector(".prcw-bars-directory__region-btn.is-active")
+        ?.getAttribute("data-region") ||
+      "pr";
+    let activeCity = "all";
 
     let map = null;
     let markers = [];
@@ -49,7 +61,11 @@ document.addEventListener("DOMContentLoaded", () => {
         points = [];
       }
 
-      map = L.map(mapEl).setView([18.2208, -66.5901], 9);
+      const initialCenter =
+        activeRegion === "usa" ? [37.0902, -95.7129] : [18.2208, -66.5901];
+      const initialZoom = activeRegion === "usa" ? 4 : 9;
+
+      map = L.map(mapEl).setView(initialCenter, initialZoom);
 
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: "&copy; OpenStreetMap contributors",
@@ -69,56 +85,109 @@ document.addEventListener("DOMContentLoaded", () => {
           );
         })
         .map((point) => {
-          const marker = L.marker([Number(point.lat), Number(point.lng)]).addTo(
-            map,
-          );
+          const marker = L.marker([Number(point.lat), Number(point.lng)]);
           marker.bindPopup(createPopupContent(point));
           marker.cityName =
             point && point.city != null ? String(point.city) : "";
+          marker.region = point && point.region === "usa" ? "usa" : "pr";
           return marker;
         });
-
-      if (markers.length) {
-        const group = L.featureGroup(markers);
-        map.fitBounds(group.getBounds().pad(0.1));
-      }
     }
 
-    const filterByCity = (city) => {
+    const applyFilters = () => {
+      // 1. Mostrar solo las píldoras de ciudad correspondientes a la región activa
+      let regionCityCount = 0;
+      filters.forEach((btn) => {
+        const btnCity = btn.getAttribute("data-city");
+        const btnRegion = btn.getAttribute("data-region");
+        if (btnCity === "all") {
+          btn.style.display = "";
+          btn.classList.toggle("is-active", activeCity === "all");
+        } else {
+          const inRegion = btnRegion === activeRegion;
+          btn.style.display = inRegion ? "" : "none";
+          btn.classList.toggle(
+            "is-active",
+            inRegion && btnCity === activeCity,
+          );
+          if (inRegion) {
+            regionCityCount += 1;
+          }
+        }
+      });
+
+      if (filtersWrap) {
+        filtersWrap.style.display = regionCityCount > 0 ? "" : "none";
+      }
+
+      // 2. Filtrar tarjetas por región activa + ciudad activa
       cards.forEach((card) => {
+        const cardRegion = card.getAttribute("data-region") || "pr";
+        const cardCity = card.getAttribute("data-city") || "";
         const matches =
-          city === "all" || card.getAttribute("data-city") === city;
+          cardRegion === activeRegion &&
+          (activeCity === "all" || cardCity === activeCity);
         card.style.display = matches ? "" : "none";
       });
 
-      if (map && markers.length) {
-        const visibleMarkers = markers.filter(
-          (m) => city === "all" || m.cityName === city,
-        );
-
+      // 3. Filtrar pines y ajustar zoom del mapa exclusivamente a la región/ciudad activa
+      if (map) {
+        const visibleMarkers = [];
         markers.forEach((m) => {
-          if (city === "all" || m.cityName === city) {
+          const matches =
+            m.region === activeRegion &&
+            (activeCity === "all" || m.cityName === activeCity);
+          if (matches) {
+            visibleMarkers.push(m);
             if (!map.hasLayer(m)) {
               m.addTo(map);
             }
-          } else {
+          } else if (map.hasLayer(m)) {
             map.removeLayer(m);
           }
         });
 
         if (visibleMarkers.length) {
           const group = L.featureGroup(visibleMarkers);
-          map.fitBounds(group.getBounds().pad(0.1));
+          map.fitBounds(group.getBounds(), {
+            padding: [32, 32],
+            maxZoom: 14,
+          });
+        } else {
+          map.setView(
+            activeRegion === "usa"
+              ? [37.0902, -95.7129]
+              : [18.2208, -66.5901],
+            activeRegion === "usa" ? 4 : 9,
+          );
         }
       }
     };
 
-    filters.forEach((btn) => {
+    regionBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        filters.forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        filterByCity(btn.getAttribute("data-city"));
+        const nextRegion = btn.getAttribute("data-region") || "pr";
+        if (nextRegion === activeRegion) {
+          return;
+        }
+        activeRegion = nextRegion;
+        activeCity = "all";
+        regionBtns.forEach((b) => {
+          const isCurrent = b === btn;
+          b.classList.toggle("is-active", isCurrent);
+          b.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        });
+        applyFilters();
       });
     });
+
+    filters.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCity = btn.getAttribute("data-city") || "all";
+        applyFilters();
+      });
+    });
+
+    applyFilters();
   });
 });

@@ -4,7 +4,7 @@
     "fields": [
         {
             "key": "field_6a6a1f58bd945",
-            "label": "Título de sección",
+            "label": "Título columna izquierda (Qué es Official Bars)",
             "name": "section_title",
             "aria-label": "",
             "type": "text",
@@ -25,7 +25,7 @@
         },
         {
             "key": "field_6a6a1fdfbd946",
-            "label": "Texto introductorio",
+            "label": "Descripción columna izquierda (Qué es Official Bars)",
             "name": "intro_text",
             "aria-label": "",
             "type": "textarea",
@@ -40,9 +40,93 @@
             "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
-            "rows": "",
+            "rows": 4,
             "placeholder": "",
             "new_lines": ""
+        },
+        {
+            "key": "field_6a6a1fe2bd951",
+            "label": "Título columna derecha (Cómo aplicar)",
+            "name": "apply_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Si completas alguno de estos campos de 'Cómo aplicar', el encabezado superior se divide automáticamente en 2 columnas.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "HOW TO APPLY",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a6a1fe6bd952",
+            "label": "Descripción columna derecha (Cómo aplicar)",
+            "name": "apply_text",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6a6a1feabd953",
+            "label": "Texto del botón (Cómo aplicar)",
+            "name": "apply_button_label",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "APPLY HERE",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "APPLY HERE",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a6a1feebd954",
+            "label": "URL del botón (Cómo aplicar)",
+            "name": "apply_button_url",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "/official-bars-registration/",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_6a6a1ff0bd947",
@@ -72,7 +156,7 @@
                     "name": "photo",
                     "aria-label": "",
                     "type": "image",
-                    "instructions": "",
+                    "instructions": "Tamaño cuadrado recomendado: 1000×1000 px (1:1).",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -116,8 +200,36 @@
                     "parent_repeater": "field_6a6a1ff0bd947"
                 },
                 {
+                    "key": "field_6a6a2145bd955",
+                    "label": "Región",
+                    "name": "region",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "El selector Puerto Rico / USA se activa solo cuando haya al menos 1 bar en USA.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "40",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "pr": "Puerto Rico",
+                        "usa": "USA"
+                    },
+                    "default_value": "pr",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "parent_repeater": "field_6a6a1ff0bd947"
+                },
+                {
                     "key": "field_6a6a214bbd94a",
-                    "label": "Ciudad",
+                    "label": "Ciudad / Zona",
                     "name": "city",
                     "aria-label": "",
                     "type": "text",
@@ -125,14 +237,14 @@
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "",
+                        "width": "60",
                         "class": "",
                         "id": ""
                     },
                     "default_value": "",
                     "maxlength": "",
                     "allow_in_bindings": 0,
-                    "placeholder": "Ej: San Juan",
+                    "placeholder": "Ej: San Juan, Miami, New York...",
                     "prepend": "",
                     "append": "",
                     "parent_repeater": "field_6a6a1ff0bd947"
@@ -291,5 +403,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795791800
+    "modified": 1796215000
 }

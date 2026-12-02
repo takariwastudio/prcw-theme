@@ -2,6 +2,10 @@
   background: #ffffff;
   padding: 48px 20px;
 
+  &--global {
+    border-top: 1px solid #efefef;
+  }
+
   &__inner {
     max-width: 1200px;
     margin: 0 auto;
@@ -57,6 +61,7 @@
 
     &.is-active {
       display: block;
+      animation: prcwSponsorFade 0.3s ease;
     }
   }
 
@@ -115,5 +120,14 @@
       width: 140px;
       height: 80px;
     }
+  }
+}
+
+@keyframes prcwSponsorFade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
   }
 }

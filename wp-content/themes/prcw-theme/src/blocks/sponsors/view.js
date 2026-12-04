@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+const initSponsorsBlocks = () => {
   document.querySelectorAll(".prcw-sponsors").forEach((block) => {
     const tabs = Array.from(block.querySelectorAll(".prcw-sponsors__tab"));
     const panels = Array.from(block.querySelectorAll(".prcw-sponsors__panel"));
@@ -63,4 +63,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     startAutoplay();
   });
-});
+};
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initSponsorsBlocks);
+} else {
+  initSponsorsBlocks();
+}

@@ -166,3 +166,156 @@ function prcw_maybe_purge_caches_on_version_change() {
     }
 }
 add_action( 'init', 'prcw_maybe_purge_caches_on_version_change', 20 );
+
+/**
+ * Renderiza una imagen de ACF usando wp_get_attachment_image() para aprovechar
+ * srcset, sizes, tamaños optimizados (evitando descargar originales pesados de varios MB)
+ * y atributos de prioridad (fetchpriority / loading / decoding).
+ */
+function prcw_render_acf_image( $image, $size = '1536x1536', $attrs = array(), $fallback_url = '' ) {
+    $att_id = 0;
+    $url    = $fallback_url;
+    $alt    = isset( $attrs['alt'] ) ? (string) $attrs['alt'] : '';
+
+    if ( is_array( $image ) ) {
+        if ( ! empty( $image['ID'] ) ) {
+            $att_id = absint( $image['ID'] );
+        } elseif ( ! empty( $image['id'] ) ) {
+            $att_id = absint( $image['id'] );
+        }
+        if ( ! empty( $image['url'] ) ) {
+            $url = (string) $image['url'];
+        }
+        if ( '' === $alt && ! empty( $image['alt'] ) ) {
+            $alt = (string) $image['alt'];
+        }
+    } elseif ( is_numeric( $image ) ) {
+        $att_id = absint( $image );
+    } elseif ( is_string( $image ) && '' !== $image ) {
+        $url = $image;
+    }
+
+    $attrs['alt'] = $alt;
+    if ( ! isset( $attrs['decoding'] ) ) {
+        $attrs['decoding'] = 'async';
+    }
+
+    if ( $att_id > 0 ) {
+        $html = wp_get_attachment_image( $att_id, $size, false, $attrs );
+        if ( $html ) {
+            return $html;
+        }
+    }
+
+    if ( '' === $url ) {
+        return '';
+    }
+
+    $attr_parts = array( sprintf( 'src="%s"', esc_url( $url ) ) );
+    foreach ( $attrs as $key => $val ) {
+        if ( null === $val || false === $val ) {
+            continue;
+        }
+        $attr_parts[] = sprintf( '%s="%s"', sanitize_key( $key ), esc_attr( (string) $val ) );
+    }
+
+    return '<img ' . implode( ' ', $attr_parts ) . '>';
+}
+
+/**
+ * Pre-carga (preload + fetchpriority="high") la imagen principal del banner superior (LCP)
+ * desde <head> para que páginas como Volunteer Program inicien la descarga de inmediato.
+ */
+function prcw_preload_lcp_banner_image() {
+    if ( is_admin() || ! is_singular() ) {
+        return;
+    }
+
+    $post = get_queried_object();
+    if ( ! ( $post instanceof WP_Post ) || empty( $post->post_content ) ) {
+        return;
+    }
+
+    $raw_blocks     = parse_blocks( $post->post_content );
+    $content_blocks = array();
+    foreach ( $raw_blocks as $b ) {
+        if ( ! empty( $b['blockName'] ) ) {
+            $content_blocks[] = $b;
+            if ( count( $content_blocks ) >= 2 ) {
+                break;
+            }
+        }
+    }
+
+    if ( empty( $content_blocks ) ) {
+        return;
+    }
+
+    $preload_att_id = 0;
+    $fallback_href  = '';
+
+    foreach ( $content_blocks as $idx => $block ) {
+        $name = $block['blockName'];
+        $data = $block['attrs']['data'] ?? array();
+
+        if ( 'prcw/page-header' === $name ) {
+            $candidate = $data['background_image'] ?? 0;
+            if ( is_numeric( $candidate ) && absint( $candidate ) > 0 ) {
+                $preload_att_id = absint( $candidate );
+                break;
+            }
+            if ( 0 === $idx ) {
+                $fallback_href = PRCW_THEME_URI . '/assets/images/page-header-default.webp';
+            }
+        } elseif ( 'prcw/hero' === $name ) {
+            $candidate = $data['hero_imagen'] ?? 0;
+            if ( is_numeric( $candidate ) && absint( $candidate ) > 0 ) {
+                $preload_att_id = absint( $candidate );
+                break;
+            }
+        } elseif ( 'prcw/banner-cta' === $name ) {
+            $candidate = $data['background_image'] ?? 0;
+            if ( is_numeric( $candidate ) && absint( $candidate ) > 0 ) {
+                $preload_att_id = absint( $candidate );
+                break;
+            }
+        } elseif ( 'prcw/full-bleed-image' === $name || 'prcw/media-text' === $name ) {
+            $candidate = $data['image'] ?? 0;
+            if ( is_numeric( $candidate ) && absint( $candidate ) > 0 ) {
+                $preload_att_id = absint( $candidate );
+                break;
+            }
+        } elseif ( 'prcw/hero-slider' === $name ) {
+            $candidate = $data['slides_0_background_image'] ?? 0;
+            if ( is_numeric( $candidate ) && absint( $candidate ) > 0 ) {
+                $preload_att_id = absint( $candidate );
+                break;
+            }
+        }
+    }
+
+    if ( $preload_att_id > 0 ) {
+        $href   = wp_get_attachment_image_url( $preload_att_id, '1536x1536' );
+        $srcset = wp_get_attachment_image_srcset( $preload_att_id, '1536x1536' );
+        if ( $href ) {
+            if ( $srcset ) {
+                printf(
+                    "<link rel=\"preload\" as=\"image\" href=\"%s\" imagesrcset=\"%s\" imagesizes=\"100vw\" fetchpriority=\"high\">\n",
+                    esc_url( $href ),
+                    esc_attr( $srcset )
+                );
+            } else {
+                printf(
+                    "<link rel=\"preload\" as=\"image\" href=\"%s\" fetchpriority=\"high\">\n",
+                    esc_url( $href )
+                );
+            }
+        }
+    } elseif ( '' !== $fallback_href ) {
+        printf(
+            "<link rel=\"preload\" as=\"image\" href=\"%s\" fetchpriority=\"high\">\n",
+            esc_url( $fallback_href )
+        );
+    }
+}
+add_action( 'wp_head', 'prcw_preload_lcp_banner_image', 2 );

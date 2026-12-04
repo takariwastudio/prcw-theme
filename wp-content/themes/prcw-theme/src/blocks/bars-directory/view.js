@@ -32,7 +32,7 @@ const createPopupContent = (point) => {
   return container;
 };
 
-document.addEventListener("DOMContentLoaded", () => {
+const initBarsDirectory = () => {
   document.querySelectorAll(".prcw-bars-directory").forEach((block) => {
     const mapEl = block.querySelector(".prcw-bars-directory__map");
     const regionBtns = block.querySelectorAll(
@@ -61,37 +61,41 @@ document.addEventListener("DOMContentLoaded", () => {
         points = [];
       }
 
-      const initialCenter =
-        activeRegion === "usa" ? [37.0902, -95.7129] : [18.2208, -66.5901];
-      const initialZoom = activeRegion === "usa" ? 4 : 9;
+      try {
+        const initialCenter =
+          activeRegion === "usa" ? [37.0902, -95.7129] : [18.2208, -66.5901];
+        const initialZoom = activeRegion === "usa" ? 4 : 9;
 
-      map = L.map(mapEl).setView(initialCenter, initialZoom);
+        map = L.map(mapEl).setView(initialCenter, initialZoom);
 
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: "&copy; OpenStreetMap contributors",
-        maxZoom: 19,
-      }).addTo(map);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap contributors",
+          maxZoom: 19,
+        }).addTo(map);
 
-      markers = (Array.isArray(points) ? points : [])
-        .filter((point) => {
-          const lat = Number(point && point.lat);
-          const lng = Number(point && point.lng);
-          return (
-            point &&
-            point.lat !== "" &&
-            point.lng !== "" &&
-            Number.isFinite(lat) &&
-            Number.isFinite(lng)
-          );
-        })
-        .map((point) => {
-          const marker = L.marker([Number(point.lat), Number(point.lng)]);
-          marker.bindPopup(createPopupContent(point));
-          marker.cityName =
-            point && point.city != null ? String(point.city) : "";
-          marker.region = point && point.region === "usa" ? "usa" : "pr";
-          return marker;
-        });
+        markers = (Array.isArray(points) ? points : [])
+          .filter((point) => {
+            const lat = Number(point && point.lat);
+            const lng = Number(point && point.lng);
+            return (
+              point &&
+              point.lat !== "" &&
+              point.lng !== "" &&
+              Number.isFinite(lat) &&
+              Number.isFinite(lng)
+            );
+          })
+          .map((point) => {
+            const marker = L.marker([Number(point.lat), Number(point.lng)]);
+            marker.bindPopup(createPopupContent(point));
+            marker.cityName =
+              point && point.city != null ? String(point.city) : "";
+            marker.region = point && point.region === "usa" ? "usa" : "pr";
+            return marker;
+          });
+      } catch (err) {
+        map = null;
+      }
     }
 
     const applyFilters = () => {
@@ -132,34 +136,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // 3. Filtrar pines y ajustar zoom del mapa exclusivamente a la región/ciudad activa
       if (map) {
-        const visibleMarkers = [];
-        markers.forEach((m) => {
-          const matches =
-            m.region === activeRegion &&
-            (activeCity === "all" || m.cityName === activeCity);
-          if (matches) {
-            visibleMarkers.push(m);
-            if (!map.hasLayer(m)) {
-              m.addTo(map);
+        try {
+          const visibleMarkers = [];
+          markers.forEach((m) => {
+            const matches =
+              m.region === activeRegion &&
+              (activeCity === "all" || m.cityName === activeCity);
+            if (matches) {
+              visibleMarkers.push(m);
+              if (!map.hasLayer(m)) {
+                m.addTo(map);
+              }
+            } else if (map.hasLayer(m)) {
+              map.removeLayer(m);
             }
-          } else if (map.hasLayer(m)) {
-            map.removeLayer(m);
-          }
-        });
-
-        if (visibleMarkers.length) {
-          const group = L.featureGroup(visibleMarkers);
-          map.fitBounds(group.getBounds(), {
-            padding: [32, 32],
-            maxZoom: 14,
           });
-        } else {
-          map.setView(
-            activeRegion === "usa"
-              ? [37.0902, -95.7129]
-              : [18.2208, -66.5901],
-            activeRegion === "usa" ? 4 : 9,
-          );
+
+          if (visibleMarkers.length) {
+            const group = L.featureGroup(visibleMarkers);
+            map.fitBounds(group.getBounds(), {
+              padding: [32, 32],
+              maxZoom: 14,
+            });
+          } else {
+            map.setView(
+              activeRegion === "usa"
+                ? [37.0902, -95.7129]
+                : [18.2208, -66.5901],
+              activeRegion === "usa" ? 4 : 9,
+            );
+          }
+        } catch (err) {
+          // Si alguna coordenada es atípica, mantiene visibles las tarjetas sin bloquear la vista
         }
       }
     };
@@ -190,4 +198,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     applyFilters();
   });
-});
+};
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initBarsDirectory);
+} else {
+  initBarsDirectory();
+}

@@ -44,7 +44,19 @@ $row_style = $background_override ? ' style="background: ' . esc_attr( $backgrou
         <?php echo wp_oembed_get( $video_url ); ?>
       </div>
     <?php elseif ( 'image' === $media_type && $image ) : ?>
-      <img class="prcw-media-text__image" src="<?php echo esc_url( $image['url'] ); ?>" alt="<?php echo esc_attr( $image['alt'] ); ?>">
+      <?php
+      echo function_exists( 'prcw_render_acf_image' )
+          ? prcw_render_acf_image(
+              $image,
+              'large',
+              array(
+                  'class'    => 'prcw-media-text__image',
+                  'decoding' => 'async',
+                  'sizes'    => '(min-width: 768px) 50vw, 100vw',
+              )
+          )
+          : sprintf( '<img class="prcw-media-text__image" src="%s" alt="%s" decoding="async">', esc_url( $image['url'] ), esc_attr( $image['alt'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+      ?>
     <?php endif; ?>
   </div>
 

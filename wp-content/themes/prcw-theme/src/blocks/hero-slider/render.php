@@ -19,7 +19,7 @@ $wrapper_attributes  = get_block_wrapper_attributes( array( 'class' => 'prcw-her
 <div <?php echo $wrapper_attributes; ?>>
   <div class="swiper">
     <div class="swiper-wrapper">
-      <?php foreach ( $slides as $slide ) :
+      <?php foreach ( $slides as $slide_idx => $slide ) :
         $layout      = ! empty( $slide['layout'] ) ? $slide['layout'] : 'centered';
         $bg          = $slide['background_image'] ?? null;
         $title       = $slide['title'] ?? '';
@@ -28,12 +28,24 @@ $wrapper_attributes  = get_block_wrapper_attributes( array( 'class' => 'prcw-her
         $btn_url     = $slide['button_url'] ?? '';
         $side_img    = $slide['side_image'] ?? null;
         $title_color = ! empty( $slide['title_color'] ) ? $slide['title_color'] : '#494848';
+        $is_first    = ( 0 === $slide_idx );
+        $slide_bg    = ( $bg && function_exists( 'prcw_render_acf_image' ) )
+            ? prcw_render_acf_image(
+                $bg,
+                '1536x1536',
+                array(
+                    'class'         => 'prcw-hero-slider__bg-img',
+                    'fetchpriority' => $is_first ? 'high' : null,
+                    'loading'       => $is_first ? 'eager' : 'lazy',
+                    'decoding'      => 'async',
+                    'sizes'         => '100vw',
+                    'alt'           => '',
+                )
+            )
+            : '';
       ?>
-        <div class="swiper-slide prcw-hero-slider__slide prcw-hero-slider__slide--<?php echo esc_attr( $layout ); ?>"
-          <?php if ( is_array( $bg ) && ! empty( $bg['url'] ) ) : ?>
-            style="background-image:url('<?php echo esc_url( $bg['url'] ); ?>');"
-          <?php endif; ?>
-        >
+        <div class="swiper-slide prcw-hero-slider__slide prcw-hero-slider__slide--<?php echo esc_attr( $layout ); ?>">
+          <?php echo $slide_bg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
           <div class="prcw-hero-slider__overlay"></div>
 
           <?php if ( 'image_left' === $layout ) : ?>
@@ -41,7 +53,19 @@ $wrapper_attributes  = get_block_wrapper_attributes( array( 'class' => 'prcw-her
             <div class="prcw-hero-slider__content prcw-hero-slider__content--split">
               <?php if ( is_array( $side_img ) && ! empty( $side_img['url'] ) ) : ?>
                 <div class="prcw-hero-slider__side-image">
-                  <img src="<?php echo esc_url( $side_img['url'] ); ?>" alt="<?php echo esc_attr( $side_img['alt'] ?? '' ); ?>">
+                  <?php
+                  echo function_exists( 'prcw_render_acf_image' )
+                      ? prcw_render_acf_image(
+                          $side_img,
+                          'large',
+                          array(
+                              'loading'  => $is_first ? 'eager' : 'lazy',
+                              'decoding' => 'async',
+                              'sizes'    => '260px',
+                          )
+                      )
+                      : sprintf( '<img src="%s" alt="%s">', esc_url( $side_img['url'] ), esc_attr( $side_img['alt'] ?? '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                  ?>
                 </div>
               <?php endif; ?>
 

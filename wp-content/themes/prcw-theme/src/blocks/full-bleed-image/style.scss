@@ -6,15 +6,18 @@
     display: block;
     width: 100%;
     height: auto;
-
-    // Estado inicial: invisible y ligeramente agrandada
-    opacity: 0;
-    transform: scale(1.08);
+    opacity: 1;
+    transform: scale(1);
     transition:
-      opacity 0.9s ease,
-      transform 0.9s ease;
+      opacity 0.7s ease,
+      transform 0.7s ease;
 
-    &.is-visible {
+    &.is-animating {
+      opacity: 0;
+      transform: scale(1.06);
+    }
+
+    &.is-animating.is-visible {
       opacity: 1;
       transform: scale(1);
     }

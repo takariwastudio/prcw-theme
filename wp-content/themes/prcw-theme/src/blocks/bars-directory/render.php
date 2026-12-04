@@ -204,7 +204,20 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 
             <?php if ( is_array( $photo ) && ! empty( $photo['url'] ) ) : ?>
               <div class="prcw-bars-directory__card-image">
-                <img src="<?php echo esc_url( $photo['url'] ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy">
+                <?php
+                echo function_exists( 'prcw_render_acf_image' )
+                    ? prcw_render_acf_image(
+                        $photo,
+                        'large',
+                        array(
+                            'loading'  => 'lazy',
+                            'decoding' => 'async',
+                            'sizes'    => '(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw',
+                            'alt'      => $name,
+                        )
+                    )
+                    : sprintf( '<img src="%s" alt="%s" loading="lazy" decoding="async">', esc_url( $photo['url'] ), esc_attr( $name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                ?>
               </div>
             <?php endif; ?>
 

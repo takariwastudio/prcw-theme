@@ -59,7 +59,13 @@ foreach ( $bars as $idx => $bar ) {
     $maps_url = (string) ( $bar['maps_url'] ?? '' );
 
     if ( ( '' === $lat || '' === $lng || ! is_numeric( $lat ) || ! is_numeric( $lng ) ) && '' !== $maps_url ) {
-        if ( preg_match( '/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/', $maps_url, $m ) ) {
+        if ( function_exists( 'prcw_extract_coords_from_maps_string' ) ) {
+            $extracted = prcw_extract_coords_from_maps_string( $maps_url );
+            if ( $extracted ) {
+                $lat = $extracted['lat'];
+                $lng = $extracted['lng'];
+            }
+        } elseif ( preg_match( '/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/', $maps_url, $m ) ) {
             $lat = $m[1];
             $lng = $m[2];
         } elseif ( preg_match( '/@(-?\d+\.\d+),(-?\d+\.\d+)/', $maps_url, $m ) ) {

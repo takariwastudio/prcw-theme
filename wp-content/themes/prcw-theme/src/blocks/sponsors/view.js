@@ -44,6 +44,9 @@ const initSponsorsBlocks = () => {
       stopAutoplay();
       if (tabs.length > 1 && intervalMs > 0) {
         timer = setInterval(() => {
+          if (document.documentElement.classList.contains("has-modal-open")) {
+            return;
+          }
           activateTab(currentIndex + 1);
         }, intervalMs);
       }

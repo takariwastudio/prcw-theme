@@ -168,6 +168,76 @@ function prcw_maybe_purge_caches_on_version_change() {
 add_action( 'init', 'prcw_maybe_purge_caches_on_version_change', 20 );
 
 /**
+ * Genera un texto alt descriptivo y limpio cuando una imagen no tiene atributo alt manual.
+ */
+function prcw_resolve_image_alt( $image, $fallback = 'Puerto Rico Cocktail Week' ) {
+    $att_id = 0;
+    $url    = '';
+
+    if ( is_array( $image ) ) {
+        if ( ! empty( $image['alt'] ) && is_string( $image['alt'] ) && '' !== trim( $image['alt'] ) ) {
+            return trim( $image['alt'] );
+        }
+        if ( ! empty( $image['ID'] ) ) {
+            $att_id = absint( $image['ID'] );
+        } elseif ( ! empty( $image['id'] ) ) {
+            $att_id = absint( $image['id'] );
+        }
+        if ( ! empty( $image['title'] ) && is_string( $image['title'] ) && '' !== trim( $image['title'] ) ) {
+            $clean_title = trim( preg_replace( '/[-_]+/', ' ', $image['title'] ) );
+            if ( '' !== $clean_title ) {
+                return ucwords( $clean_title );
+            }
+        }
+        if ( ! empty( $image['url'] ) ) {
+            $url = (string) $image['url'];
+        }
+    } elseif ( is_numeric( $image ) ) {
+        $att_id = absint( $image );
+    } elseif ( is_string( $image ) ) {
+        $url = $image;
+    }
+
+    if ( $att_id > 0 ) {
+        $meta_alt = trim( (string) get_post_meta( $att_id, '_wp_attachment_image_alt', true ) );
+        if ( '' !== $meta_alt ) {
+            return $meta_alt;
+        }
+        $post_title = trim( (string) get_the_title( $att_id ) );
+        if ( '' !== $post_title ) {
+            $clean_title = trim( preg_replace( '/[-_]+/', ' ', $post_title ) );
+            if ( '' !== $clean_title ) {
+                return ucwords( $clean_title );
+            }
+        }
+    }
+
+    if ( '' !== $url ) {
+        $path = wp_parse_url( $url, PHP_URL_PATH );
+        if ( $path ) {
+            $base  = pathinfo( $path, PATHINFO_FILENAME );
+            $clean = trim( preg_replace( '/[-_]+/', ' ', preg_replace( '/-\d+x\d+$/', '', $base ) ) );
+            if ( '' !== $clean ) {
+                return ucwords( $clean );
+            }
+        }
+    }
+
+    return $fallback;
+}
+
+/**
+ * Asegura que ninguna imagen generada por WordPress (logo, productos, bloques) quede con alt vacío.
+ */
+add_filter( 'wp_get_attachment_image_attributes', function ( $attr, $attachment ) {
+    if ( empty( $attr['alt'] ) || '' === trim( (string) $attr['alt'] ) ) {
+        $att_id      = ( $attachment instanceof WP_Post ) ? $attachment->ID : 0;
+        $attr['alt'] = prcw_resolve_image_alt( $att_id, 'Puerto Rico Cocktail Week' );
+    }
+    return $attr;
+}, 20, 2 );
+
+/**
  * Renderiza una imagen de ACF usando wp_get_attachment_image() para aprovechar
  * srcset, sizes, tamaños optimizados (evitando descargar originales pesados de varios MB)
  * y atributos de prioridad (fetchpriority / loading / decoding).
@@ -175,7 +245,7 @@ add_action( 'init', 'prcw_maybe_purge_caches_on_version_change', 20 );
 function prcw_render_acf_image( $image, $size = '1536x1536', $attrs = array(), $fallback_url = '' ) {
     $att_id = 0;
     $url    = $fallback_url;
-    $alt    = isset( $attrs['alt'] ) ? (string) $attrs['alt'] : '';
+    $alt    = isset( $attrs['alt'] ) ? trim( (string) $attrs['alt'] ) : '';
 
     if ( is_array( $image ) ) {
         if ( ! empty( $image['ID'] ) ) {
@@ -187,12 +257,16 @@ function prcw_render_acf_image( $image, $size = '1536x1536', $attrs = array(), $
             $url = (string) $image['url'];
         }
         if ( '' === $alt && ! empty( $image['alt'] ) ) {
-            $alt = (string) $image['alt'];
+            $alt = trim( (string) $image['alt'] );
         }
     } elseif ( is_numeric( $image ) ) {
         $att_id = absint( $image );
     } elseif ( is_string( $image ) && '' !== $image ) {
         $url = $image;
+    }
+
+    if ( '' === $alt ) {
+        $alt = prcw_resolve_image_alt( $image ?: $url, 'Puerto Rico Cocktail Week' );
     }
 
     $attrs['alt'] = $alt;

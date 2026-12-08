@@ -68,7 +68,7 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'prcw-foot
 
       <div class="prcw-footer__bar-left">
         <?php if ( is_array( $logo ) && ! empty( $logo['url'] ) ) : ?>
-          <img class="prcw-footer__logo" src="<?php echo esc_url( $logo['url'] ); ?>" alt="<?php echo esc_attr( $logo['alt'] ?? '' ); ?>">
+          <img class="prcw-footer__logo" src="<?php echo esc_url( $logo['url'] ); ?>" alt="<?php echo esc_attr( ! empty( $logo['alt'] ) ? $logo['alt'] : 'Puerto Rico Cocktail Week' ); ?>">
         <?php endif; ?>
 
         <?php if ( $copyright ) : ?>

@@ -98,10 +98,10 @@ $wrapper_attributes  = get_block_wrapper_attributes( array( 'class' => 'prcw-her
 
   <?php if ( $has_multiple_slides ) : ?>
     <button type="button" class="prcw-hero-slider__prev" aria-label="Anterior">
-      <img src="<?php echo esc_url( PRCW_THEME_URI . '/assets/images/arrow-next.svg' ); ?>" alt="">
+      <img src="<?php echo esc_url( PRCW_THEME_URI . '/assets/images/arrow-next.svg' ); ?>" alt="Previous slide">
     </button>
     <button type="button" class="prcw-hero-slider__next" aria-label="Siguiente">
-      <img src="<?php echo esc_url( PRCW_THEME_URI . '/assets/images/arrow-prev.svg' ); ?>" alt="">
+      <img src="<?php echo esc_url( PRCW_THEME_URI . '/assets/images/arrow-prev.svg' ); ?>" alt="Next slide">
     </button>
   <?php endif; ?>
 </div>

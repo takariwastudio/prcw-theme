@@ -390,10 +390,15 @@ function prcw_render_sponsors_markup( $section_title, $sponsors, $autoplay_ms = 
                 <?php foreach ( $with_logo as $sponsor ) :
                     $logo         = $sponsor['logo'];
                     $url          = $sponsor['url'] ?? '';
-                    $sponsor_name = ! empty( $sponsor['name'] ) ? $sponsor['name'] : ( $logo['alt'] ?? '' );
+                    $sponsor_name = ! empty( $sponsor['name'] ) ? trim( (string) $sponsor['name'] ) : '';
+                    if ( '' === $sponsor_name ) {
+                        $sponsor_name = function_exists( 'prcw_resolve_image_alt' )
+                            ? prcw_resolve_image_alt( $logo, 'Puerto Rico Cocktail Week Sponsor' )
+                            : ( ! empty( $logo['alt'] ) ? $logo['alt'] : 'Puerto Rico Cocktail Week Sponsor' );
+                    }
 
                     $img_html = sprintf(
-                        '<img class="prcw-sponsors__logo" src="%s" alt="%s" loading="lazy">',
+                        '<img class="prcw-sponsors__logo" src="%s" alt="%s" loading="lazy" decoding="async">',
                         esc_url( $logo['url'] ),
                         esc_attr( $sponsor_name )
                     );

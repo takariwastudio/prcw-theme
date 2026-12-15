@@ -5,7 +5,7 @@
   "title": "PRCW Events Archive",
   "category": "prcw-blocks",
   "icon": "images-alt2",
-  "description": "Tabs de los 3 años más recientes con galería + sección de archivo automática para años anteriores.",
+  "description": "Vista principal de Gallery: año destacado, 3 años recientes en tarjetas y lista de años anteriores.",
   "acf": { "mode": "preview", "renderTemplate": "render.php" },
   "supports": { "align": ["full"] },
   "textdomain": "prcw-theme",

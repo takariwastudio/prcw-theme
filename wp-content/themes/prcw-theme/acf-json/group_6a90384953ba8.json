@@ -4,22 +4,43 @@
     "fields": [
         {
             "key": "field_6a9038492d021",
-            "label": "Título \"Last Events\"",
+            "label": "Título sección años anteriores",
             "name": "last_events_heading",
             "aria-label": "",
             "type": "text",
-            "instructions": "",
+            "instructions": "Título que aparece sobre la lista de links de años anteriores.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
-                "width": "",
+                "width": "50",
                 "class": "",
                 "id": ""
             },
             "default_value": "LAST EVENTS",
             "maxlength": "",
             "allow_in_bindings": 0,
-            "placeholder": "",
+            "placeholder": "LAST EVENTS",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a9038492d022",
+            "label": "Texto del botón destacado",
+            "name": "featured_button_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Texto del botón en la tarjeta del año más reciente.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "VIEW GALLERY",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "VIEW GALLERY",
             "prepend": "",
             "append": ""
         }

@@ -27,11 +27,11 @@
         },
         {
             "key": "field_6a903642774bf",
-            "label": "Ruta de carpeta en Dropbox",
+            "label": "Carpeta en Cloudinary",
             "name": "dropbox_folder_path",
             "aria-label": "",
             "type": "text",
-            "instructions": "",
+            "instructions": "Ruta de la carpeta en Cloudinary (ej. prcw/2026, prcw/2025). Todas las imágenes dentro se sincronizarán automáticamente en la galería.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -42,7 +42,7 @@
             "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
-            "placeholder": "",
+            "placeholder": "prcw/2026",
             "prepend": "",
             "append": ""
         },
@@ -52,7 +52,7 @@
             "name": "description",
             "aria-label": "",
             "type": "textarea",
-            "instructions": "",
+            "instructions": "Se muestra en la tarjeta del año más reciente (destacado) en la vista de Gallery.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -63,17 +63,17 @@
             "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
-            "rows": "",
+            "rows": 3,
             "placeholder": "",
             "new_lines": ""
         },
         {
             "key": "field_6a9036b1774c1",
-            "label": "Imagen de fondo (archivo(",
+            "label": "Imagen destacada (portada del año)",
             "name": "archive_background",
             "aria-label": "",
             "type": "image",
-            "instructions": "",
+            "instructions": "Portada que aparece en la vista de Gallery. También puedes usar la Imagen Destacada nativa de WordPress; si ambas se dejan vacías se usará la primera foto de Cloudinary.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -95,11 +95,11 @@
         },
         {
             "key": "field_6a9036d5774c2",
-            "label": "URL externa de Dropbox",
+            "label": "URL externa (opcional)",
             "name": "archive_dropbox_url",
             "aria-label": "",
             "type": "url",
-            "instructions": "",
+            "instructions": "Opcional. Si se rellena en años archivados, el enlace abrirá esta URL externa en lugar de la galería interna del año.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {

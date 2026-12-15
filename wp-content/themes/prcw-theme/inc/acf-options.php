@@ -172,6 +172,68 @@ add_action( 'acf/init', function() {
             'label_placement'       => 'top',
             'instruction_placement' => 'label',
         ) );
+
+        acf_add_local_field_group( array(
+            'key'    => 'group_prcw_cloudinary_settings',
+            'title'  => 'Cloudinary Gallery Settings',
+            'fields' => array(
+                array(
+                    'key'          => 'field_prcw_cloudinary_cloud_name',
+                    'label'        => 'Cloudinary Cloud Name',
+                    'name'         => 'cloudinary_cloud_name',
+                    'type'         => 'text',
+                    'instructions' => 'Tu Cloud Name de Cloudinary (o define PRCW_CLOUDINARY_CLOUD_NAME en wp-config.php).',
+                    'required'     => 0,
+                    'placeholder'  => 'ej. dxyz123abc',
+                    'wrapper'      => array( 'width' => '33' ),
+                ),
+                array(
+                    'key'          => 'field_prcw_cloudinary_api_key',
+                    'label'        => 'Cloudinary API Key',
+                    'name'         => 'cloudinary_api_key',
+                    'type'         => 'text',
+                    'instructions' => 'API Key de Cloudinary (o define PRCW_CLOUDINARY_API_KEY en wp-config.php).',
+                    'required'     => 0,
+                    'wrapper'      => array( 'width' => '33' ),
+                ),
+                array(
+                    'key'          => 'field_prcw_cloudinary_api_secret',
+                    'label'        => 'Cloudinary API Secret',
+                    'name'         => 'cloudinary_api_secret',
+                    'type'         => 'password',
+                    'instructions' => 'API Secret de Cloudinary (o define PRCW_CLOUDINARY_API_SECRET en wp-config.php).',
+                    'required'     => 0,
+                    'wrapper'      => array( 'width' => '34' ),
+                ),
+                array(
+                    'key'           => 'field_prcw_cloudinary_cache_hours',
+                    'label'         => 'Caché de galerías (horas)',
+                    'name'          => 'cloudinary_cache_hours',
+                    'type'          => 'number',
+                    'instructions'  => 'Horas que WordPress guarda la lista de fotos antes de volver a consultar Cloudinary (default: 6). Al guardar PRCW Settings o cualquier Event Year el caché se limpia automáticamente.',
+                    'required'      => 0,
+                    'default_value' => 6,
+                    'min'           => 0,
+                    'max'           => 168,
+                    'step'          => 1,
+                    'wrapper'       => array( 'width' => '50' ),
+                ),
+            ),
+            'location' => array(
+                array(
+                    array(
+                        'param'    => 'options_page',
+                        'operator' => '==',
+                        'value'    => 'prcw-settings',
+                    ),
+                ),
+            ),
+            'menu_order'            => 30,
+            'position'              => 'normal',
+            'style'                 => 'default',
+            'label_placement'       => 'top',
+            'instruction_placement' => 'label',
+        ) );
     }
 } );
 

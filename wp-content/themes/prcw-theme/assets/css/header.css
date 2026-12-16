@@ -2,7 +2,8 @@
 .prcw-header {
   width: 100%;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 50;
 }
 
 .prcw-header::before {
@@ -43,7 +44,8 @@
   row-gap: 20px !important;
 }
 
-.prcw-header__nav a {
+.prcw-header__nav a,
+.prcw-header__nav .wp-block-navigation-item__content {
   font-family: "League Spartan", sans-serif;
   font-weight: 700;
   text-transform: uppercase;
@@ -58,8 +60,90 @@
   color: var(--wp--preset--color--teal, #43c2d2) !important;
 }
 
-.prcw-header__nav .wp-block-navigation-item__content[aria-current="page"] {
+.prcw-header__nav .wp-block-navigation-item__content[aria-current="page"],
+.prcw-header__nav .wp-block-navigation-item.has-child:has([aria-current="page"]) > .wp-block-navigation-item__content,
+.prcw-header__nav .wp-block-navigation-item.current-menu-ancestor > .wp-block-navigation-item__content {
   color: var(--wp--preset--color--accent, #f04d4f) !important;
+}
+
+/* ===== Dropdown / Submenús (ej. Join Us) ===== */
+.prcw-header__nav .wp-block-navigation-item.has-child {
+  gap: 4px;
+}
+
+.prcw-header__nav .wp-block-navigation__submenu-icon {
+  color: inherit;
+  margin-left: 2px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.prcw-header__nav .wp-block-navigation-item.has-child:hover > .wp-block-navigation-item__content,
+.prcw-header__nav .wp-block-navigation-item.has-child:hover > .wp-block-navigation__submenu-icon,
+.prcw-header__nav .wp-block-navigation-item.has-child:focus-within > .wp-block-navigation-item__content,
+.prcw-header__nav .wp-block-navigation-item.has-child:focus-within > .wp-block-navigation__submenu-icon {
+  color: var(--wp--preset--color--teal, #43c2d2) !important;
+}
+
+.prcw-header__nav .wp-block-navigation-item.has-child:hover > .wp-block-navigation__submenu-icon svg,
+.prcw-header__nav .wp-block-navigation-submenu__toggle[aria-expanded="true"] svg,
+.prcw-header__nav .wp-block-navigation-submenu__toggle[aria-expanded="true"] + .wp-block-navigation__submenu-icon svg {
+  transform: rotate(180deg);
+}
+
+.prcw-header__nav .wp-block-navigation__submenu-icon svg {
+  transition: transform 0.2s ease;
+}
+
+/* Panel dropdown en desktop */
+.prcw-header__nav .wp-block-navigation__submenu-container {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-top: 3px solid var(--wp--preset--color--teal, #43c2d2) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  min-width: 210px !important;
+  padding: 8px 0 !important;
+  z-index: 999 !important;
+}
+
+.prcw-header__nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+  font-size: 16px;
+  padding: 10px 20px !important;
+  width: 100%;
+  color: var(--wp--preset--color--nav-gray, #7a7a7a);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.prcw-header__nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover,
+.prcw-header__nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:focus {
+  background-color: rgba(67, 194, 210, 0.08);
+  color: var(--wp--preset--color--teal, #43c2d2) !important;
+}
+
+.prcw-header__nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content[aria-current="page"] {
+  color: var(--wp--preset--color--accent, #f04d4f) !important;
+}
+
+/* Submenú dentro del menú mobile (overlay fullscreen) */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+  background-color: transparent !important;
+  border: none !important;
+  border-top: none !important;
+  box-shadow: none !important;
+  min-width: 0 !important;
+  padding: 8px 0 4px 0 !important;
+  row-gap: 10px !important;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+  font-size: 15px;
+  padding: 6px 12px !important;
+  width: auto;
+}
+
+/* Clase utilitaria para ocultar ítems temporales (ej. Speaker) desde WP Admin */
+.prcw-header__nav .prcw-nav-hidden,
+.wp-block-navigation-item.prcw-nav-hidden {
+  display: none !important;
 }
 
 .prcw-header__actions {

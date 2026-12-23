@@ -6,8 +6,5 @@
     display: block;
     width: 100%;
     height: auto;
-    max-height: clamp(260px, 50vw, 620px);
-    object-fit: cover;
-    object-position: center;
   }
 }

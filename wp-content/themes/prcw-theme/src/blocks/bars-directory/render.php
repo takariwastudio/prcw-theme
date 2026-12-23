@@ -9,6 +9,9 @@ if ( ! function_exists( 'get_field' ) ) {
 
 $section_title      = get_field( 'section_title' ) ?: 'OFFICIAL BARS GUIDE';
 $intro_text         = get_field( 'intro_text' );
+$guide_button_label = get_field( 'guide_button_label' ) ?: 'DOWNLOAD GUIDE';
+$guide_file         = get_field( 'guide_file' );
+$guide_button_url   = get_field( 'guide_button_url' );
 $apply_title        = get_field( 'apply_title' );
 $apply_text         = get_field( 'apply_text' );
 $apply_button_label = get_field( 'apply_button_label' ) ?: 'APPLY HERE';
@@ -16,13 +19,25 @@ $apply_button_url   = get_field( 'apply_button_url' );
 $bars               = get_field( 'bars' );
 $bars               = is_array( $bars ) ? $bars : array();
 
+$guide_download_url = '';
+$guide_filename     = '';
+
+if ( is_array( $guide_file ) && ! empty( $guide_file['url'] ) ) {
+    $guide_download_url = (string) $guide_file['url'];
+    $guide_filename     = ! empty( $guide_file['filename'] ) ? (string) $guide_file['filename'] : '';
+} elseif ( is_string( $guide_file ) && '' !== trim( $guide_file ) ) {
+    $guide_download_url = trim( $guide_file );
+} elseif ( '' !== trim( (string) $guide_button_url ) ) {
+    $guide_download_url = trim( (string) $guide_button_url );
+}
+
 $has_apply_col = (
     '' !== trim( (string) $apply_title ) ||
     '' !== trim( (string) $apply_text ) ||
     '' !== trim( (string) $apply_button_url )
 );
 
-if ( empty( $bars ) && ! $section_title && ! $intro_text && ! $has_apply_col ) {
+if ( empty( $bars ) && ! $section_title && ! $intro_text && ! $guide_download_url && ! $has_apply_col ) {
     return;
 }
 
@@ -111,6 +126,23 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
           <?php if ( $intro_text ) : ?>
             <div class="prcw-bars-directory__intro"><?php echo wp_kses_post( wpautop( $intro_text ) ); ?></div>
           <?php endif; ?>
+
+          <?php if ( $guide_download_url ) : ?>
+            <div class="prcw-bars-directory__guide-actions">
+              <a
+                href="<?php echo esc_url( $guide_download_url ); ?>"
+                class="prcw-bars-directory__guide-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                <?php echo $guide_filename ? 'download="' . esc_attr( $guide_filename ) . '"' : 'download'; ?>
+              >
+                <?php if ( function_exists( 'prcw_render_icon' ) ) : ?>
+                  <span class="prcw-bars-directory__guide-btn-icon" aria-hidden="true"><?php echo prcw_render_icon( 'download' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+                <?php endif; ?>
+                <span><?php echo esc_html( $guide_button_label ); ?></span>
+              </a>
+            </div>
+          <?php endif; ?>
         </div>
 
         <aside class="prcw-bars-directory__apply-card">
@@ -137,6 +169,23 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 
         <?php if ( $intro_text ) : ?>
           <div class="prcw-bars-directory__intro"><?php echo wp_kses_post( wpautop( $intro_text ) ); ?></div>
+        <?php endif; ?>
+
+        <?php if ( $guide_download_url ) : ?>
+          <div class="prcw-bars-directory__guide-actions">
+            <a
+              href="<?php echo esc_url( $guide_download_url ); ?>"
+              class="prcw-bars-directory__guide-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              <?php echo $guide_filename ? 'download="' . esc_attr( $guide_filename ) . '"' : 'download'; ?>
+            >
+              <?php if ( function_exists( 'prcw_render_icon' ) ) : ?>
+                <span class="prcw-bars-directory__guide-btn-icon" aria-hidden="true"><?php echo prcw_render_icon( 'download' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+              <?php endif; ?>
+              <span><?php echo esc_html( $guide_button_label ); ?></span>
+            </a>
+          </div>
         <?php endif; ?>
       </div>
     <?php endif; ?>

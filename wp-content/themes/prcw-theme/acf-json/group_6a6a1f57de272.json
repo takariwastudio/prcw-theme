@@ -45,6 +45,66 @@
             "new_lines": ""
         },
         {
+            "key": "field_6a6a1fe0bd956",
+            "label": "Texto del botón de descarga (Guía)",
+            "name": "guide_button_label",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "DOWNLOAD GUIDE",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "DOWNLOAD GUIDE",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_6a6a1fe0bd957",
+            "label": "Archivo de la guía (PDF)",
+            "name": "guide_file",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "Sube o selecciona el archivo de la guía desde la biblioteca de medios.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_size": "",
+            "max_size": "",
+            "mime_types": "",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_6a6a1fe0bd958",
+            "label": "URL alternativa de descarga (opcional)",
+            "name": "guide_button_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Úsalo solo si la guía está alojada fuera de WordPress (ej. Google Drive). Si subiste un archivo arriba, ese tendrá prioridad.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": "https://..."
+        },
+        {
             "key": "field_6a6a1fe2bd951",
             "label": "Título columna derecha (Cómo aplicar)",
             "name": "apply_title",
@@ -403,5 +463,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796215000
+    "modified": 1798060800
 }

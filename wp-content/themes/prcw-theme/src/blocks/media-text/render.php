@@ -40,9 +40,47 @@ $row_style = $background_override ? ' style="background: ' . esc_attr( $backgrou
 
   <div class="prcw-media-text__media">
     <?php if ( 'video' === $media_type && $video_url ) : ?>
-      <div class="prcw-media-text__video-wrap">
-        <?php echo wp_oembed_get( $video_url ); ?>
-      </div>
+      <?php
+      $youtube_id = '';
+      if ( preg_match( '~(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|v/)|youtu\.be/)([A-Za-z0-9_-]{11})~i', (string) $video_url, $yt_matches ) ) {
+          $youtube_id = $yt_matches[1];
+      }
+      ?>
+      <?php if ( $youtube_id ) : ?>
+        <?php
+        $video_title = $title ?: 'Puerto Rico Cocktail Week';
+        $poster_url  = 'https://i.ytimg.com/vi/' . $youtube_id . '/hqdefault.jpg';
+        ?>
+        <div
+          class="prcw-media-text__video-wrap prcw-media-text__video-wrap--youtube"
+          data-youtube-id="<?php echo esc_attr( $youtube_id ); ?>"
+          data-video-title="<?php echo esc_attr( $video_title ); ?>"
+        >
+          <button
+            type="button"
+            class="prcw-media-text__video-trigger"
+            aria-label="<?php echo esc_attr( sprintf( __( 'Play video: %s', 'prcw-theme' ), $video_title ) ); ?>"
+          >
+            <img
+              class="prcw-media-text__video-poster"
+              src="<?php echo esc_url( $poster_url ); ?>"
+              alt="<?php echo esc_attr( $video_title ); ?>"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="prcw-media-text__video-play" aria-hidden="true">
+              <svg viewBox="0 0 68 48" width="68" height="48" focusable="false">
+                <path class="prcw-media-text__video-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#f00"/>
+                <path d="M45 24 27 14v20" fill="#fff"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      <?php else : ?>
+        <div class="prcw-media-text__video-wrap">
+          <?php echo wp_oembed_get( $video_url ); ?>
+        </div>
+      <?php endif; ?>
     <?php elseif ( 'image' === $media_type && $image ) : ?>
       <?php
       echo function_exists( 'prcw_render_acf_image' )

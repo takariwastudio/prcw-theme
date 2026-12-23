@@ -6,34 +6,8 @@
     display: block;
     width: 100%;
     height: auto;
-    opacity: 1;
-    transform: scale(1);
-    transition:
-      opacity 0.7s ease,
-      transform 0.7s ease;
-
-    &.is-animating {
-      opacity: 0;
-      transform: scale(1.06);
-    }
-
-    &.is-animating.is-visible {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  // Hover sutil, solo en dispositivos con mouse real (evita "hover pegajoso" en mobile/touch)
-  @media (hover: hover) and (pointer: fine) {
-    &__img {
-      transition:
-        opacity 0.9s ease,
-        transform 0.9s ease,
-        transform 0.4s ease;
-
-      &:hover {
-        transform: scale(1.03);
-      }
-    }
+    max-height: clamp(260px, 50vw, 620px);
+    object-fit: cover;
+    object-position: center;
   }
 }

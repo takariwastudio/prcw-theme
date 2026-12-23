@@ -86,11 +86,11 @@ $row_style = $background_override ? ' style="background: ' . esc_attr( $backgrou
       echo function_exists( 'prcw_render_acf_image' )
           ? prcw_render_acf_image(
               $image,
-              'large',
+              'full',
               array(
                   'class'    => 'prcw-media-text__image',
                   'decoding' => 'async',
-                  'sizes'    => '(min-width: 768px) 50vw, 100vw',
+                  'sizes'    => '100vw',
               )
           )
           : sprintf( '<img class="prcw-media-text__image" src="%s" alt="%s" decoding="async">', esc_url( $image['url'] ), esc_attr( $image['alt'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

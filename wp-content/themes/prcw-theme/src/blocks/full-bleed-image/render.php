@@ -16,11 +16,11 @@ if ( ! $image ) {
 $img_html = function_exists( 'prcw_render_acf_image' )
     ? prcw_render_acf_image(
         $image,
-        '1536x1536',
+        'full',
         array(
-            'class'    => 'prcw-full-bleed-image__img',
-            'decoding' => 'async',
-            'sizes'    => '100vw',
+            'class'         => 'prcw-full-bleed-image__img',
+            'decoding'      => 'async',
+            'sizes'         => '100vw',
         )
     )
     : sprintf(

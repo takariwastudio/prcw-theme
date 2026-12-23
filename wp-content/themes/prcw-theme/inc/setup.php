@@ -369,8 +369,8 @@ function prcw_preload_lcp_banner_image() {
     }
 
     if ( $preload_att_id > 0 ) {
-        $href   = wp_get_attachment_image_url( $preload_att_id, '1536x1536' );
-        $srcset = wp_get_attachment_image_srcset( $preload_att_id, '1536x1536' );
+        $href   = wp_get_attachment_image_url( $preload_att_id, 'full' );
+        $srcset = wp_get_attachment_image_srcset( $preload_att_id, 'full' );
         if ( $href ) {
             if ( $srcset ) {
                 printf(
